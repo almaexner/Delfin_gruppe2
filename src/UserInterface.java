@@ -52,6 +52,7 @@ public class UserInterface {
             }
             switch (userInput) {
                 case 1 -> showMembers();
+                case 2 -> createTrainer();
                 case 0 -> {
                     return;
                 }
@@ -103,6 +104,7 @@ public class UserInterface {
                         "4. Registrer ny træningstid\n" +
                         "5. Se bedste træningstider\n" +
                         "6. Se bedste stævnetider\n" +
+                        "7. Sæt ny træner på hold\n" +
                         "0. Tilbage til brugermenu\n"));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
@@ -115,6 +117,7 @@ public class UserInterface {
                 case 4 -> createResultTime();
                 case 5 -> showTopTrainingSwimmers();
                 case 6 -> showTopCompetitionSwimmers();
+                case 7 -> assignTrainer();
                 case 0 -> {
                     return;
                 }
@@ -507,6 +510,46 @@ public class UserInterface {
             IO.println(rank + ". " + competetiveSwimmer.getName() + " (ID " + competetiveSwimmer.getMemberId() + ")");
             IO.println(competetiveSwimmer.getBestCompetitionTime(disciplin));
             rank++;
+        }
+    }
+    public void createTrainer(){
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
+        IO.println("Angiv trænerens navn: ");
+        String name = scanner.nextLine();
+        int trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
+        for (Trainer trainer : clubManagement.getTrainers()){
+            if (trainer.getTrainerId() == trainerId){
+                IO.println("Træner med det ID findes allerede. Prøv igen.");
+                return;
+            }
+        }
+        clubManagement.addTrainer(new Trainer(name, trainerId));
+        IO.println("Træner oprettet");
+    }
+    public void assignTrainer(){
+        int trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
+        Team team;
+        IO.println("1. Juniohold");
+        IO.println("2. Seniorhold");
+        int choice = Integer.parseInt(IO.readln("Angiv valg af hold: "));
+        switch (choice){
+            case 1 -> {
+                team = clubManagement.getJuniorTeam();
+                if (clubManagement.assignTrainerToTeam(trainerId, team)){
+                    IO.println("Træner tilføjet til juniorholdet");
+                } else {
+                    IO.println("Noget gik galt. Prøv igen");
+                }
+            }
+            case 2 -> {
+                team = clubManagement.getSeniorTeam();
+                if (clubManagement.assignTrainerToTeam(trainerId, team)){
+                    IO.println("Træner tilføjet til seniorholdet");
+                } else {
+                    IO.println("Noget gik galt. Prøv igen");
+                }
+            }
+            default -> IO.println("Ugyldigt valg. Prøv igen.");
         }
     }
 }
