@@ -6,8 +6,9 @@ import java.util.List;
 public class ClubManagement {
     private List<Member> members = new ArrayList<>();
     private List<MemberFee> fees = new ArrayList<>();
-    private Team juniorTeam = new Team("JuniorTeam", SwimmerAgeType.JUNIOR);
-    private Team seniorTeam = new Team("SeniorTeam", SwimmerAgeType.SENIOR);
+    private List<Trainer> trainers = new ArrayList<>();
+    private Team juniorTeam = new Team("JuniorTeam", SwimmerAgeType.JUNIOR, null);
+    private Team seniorTeam = new Team("SeniorTeam", SwimmerAgeType.SENIOR, null);
 
     public ClubManagement() {
     }
@@ -28,6 +29,13 @@ public class ClubManagement {
         return members;
     }
 
+    public List<Trainer> getTrainers() {
+        return trainers;
+    }
+
+    public void addTrainer(Trainer trainer){
+        trainers.add(trainer);
+    }
     public List<CompetetiveSwimmer> getCompetetiveSwimmers() {
         ArrayList<CompetetiveSwimmer> competetiveSwimmers = new ArrayList<>();
         for (Member member : members) {
@@ -290,5 +298,17 @@ public class ClubManagement {
             topSwimmers.add(competetiveSwimmers.get(i));
         }
         return topSwimmers;
+    }
+    public boolean assignTrainerToTeam(int trainerId, Team team){
+        if (team == null){
+            return false;
+        }
+        for (Trainer trainer : trainers){
+            if (trainer.getTrainerId() == trainerId){
+                team.setTrainer(trainer);
+                return true;
+            }
+        }
+        return false;
     }
 }
