@@ -53,7 +53,7 @@ public class CsvMapperTest {
     void csvCompeteiveSwimmer() {
         //Arrange
         CompetetiveSwimmer expectedCompetetiveSwimmer = new CompetetiveSwimmer("Harry", 3, LocalDate.of(2003, 10, 8), MembershipType.ACTIVE, SwimmerAgeType.SENIOR) ;
-        String competeiveSwimmerCsv = "Harry,3,2003-10-08,ACTIVE,SENIOR,BUTTERFLY";
+        String competeiveSwimmerCsv = "Harry,3,2003-10-08,ACTIVE,SENIOR";
 
         //Act
         CompetetiveSwimmer actualCompetiveSwimmer = mapper.csvToCompeteiveSwimmer(competeiveSwimmerCsv);
@@ -65,7 +65,7 @@ public class CsvMapperTest {
     @Test
     void competetiveSwimmertToCsv() {
         //Arrange
-        String expectedCompetiveSwimmerCsv = "Harry,3,2003-10-08,ACTIVE,SENIOR,BUTTERFLY";
+        String expectedCompetiveSwimmerCsv = "Harry,3,2003-10-08,ACTIVE,SENIOR,[]";
         CompetetiveSwimmer competetiveSwimmer = new CompetetiveSwimmer("Harry", 3, LocalDate.of(2003, 10, 8), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
 
         //Act
