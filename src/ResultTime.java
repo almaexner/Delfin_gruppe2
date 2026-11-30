@@ -1,7 +1,7 @@
 public class ResultTime {
-    int minutes;
-    int seconds;
-    int milliseconds;
+    private int minutes;
+    private int seconds;
+    private int milliseconds;
 
     public ResultTime(int minutes, int seconds, int milliseconds){
         this.minutes = minutes;
