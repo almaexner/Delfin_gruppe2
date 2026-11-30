@@ -24,6 +24,7 @@ public class ClubManagementTest {
         assertEquals(clubManagement.getFees(), actual); //Sammenligner hvad der står i listen.
     }
 
+
     @Test
     void addMemberTest() {
         //Arrange
@@ -234,4 +235,21 @@ public class ClubManagementTest {
 //        Disciplin disciplin = Disciplin.CRAWL;
 //        double resultTime =
 //    }
+    @Test
+    void testExpectedIncome() {
+        //Arrange
+        ClubManagement clubManagement = new ClubManagement();
+        Member member1 = new FitnessSwimmer("Anders Andersersen", clubManagement.getNewMemberId(), LocalDate.of(2001,11,9), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
+        Member member2 = new FitnessSwimmer("Alma Jensen", clubManagement.getNewMemberId(),LocalDate.of(1999,9,18), MembershipType.PASSIVE, SwimmerAgeType.SENIOR);
+        clubManagement.addMember(member1);
+        clubManagement.addMember(member2);
+        clubManagement.createFee(member1);
+        clubManagement.createFee(member2);
+
+        //Act
+        int actual = clubManagement.expectedIncome();
+
+        //Assert
+        assertEquals(2100, actual);
+    }
 }
