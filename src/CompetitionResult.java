@@ -1,27 +1,20 @@
 import java.time.LocalDate;
 
-public class CompetitionResult {
-    private final Disciplin disciplin;
-    private final ResultTime resultTime;
-    private final LocalDate resultDate;
+public class CompetitionResult extends Result{
     private final int placement;
 
     public CompetitionResult(Disciplin disciplin, ResultTime resultTime, LocalDate resultDate, int placement){
-        this.disciplin = disciplin;
-        this.resultTime = resultTime;
-        this.resultDate = resultDate;
+        super(disciplin, resultTime, resultDate);
         this.placement = placement;
     }
-    public Disciplin getDisciplin(){
-        return disciplin;
-    }
-    public ResultTime getResultTime(){
-        return resultTime;
-    }
-    public LocalDate getResultDate(){
-        return resultDate;
-    }
+
     public int getPlacement(){
         return placement;
+    }
+    @Override
+    public String toString(){
+        return "Tid: " + this.resultTime + " " + this.placement + "\n"
+                + "Disciplin: " + this.disciplin + "\n"
+                + "Dato: " + this.resultDate;
     }
 }

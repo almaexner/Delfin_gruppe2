@@ -347,7 +347,7 @@ public class UserInterface {
 
                 ResultTime resultTimeConverted = clubManagement.convertTime(resultTime);
                 TrainingResult trainingResult = new TrainingResult(disciplin, resultTimeConverted, dateOfResult);
-                clubManagement.assignTrainingResult(swimmer, trainingResult);
+                clubManagement.assignResult(swimmer, trainingResult);
                 IO.println("Træningsresultat tilføjet!");
             } else {
                 IO.println("Svømmeren er ikke registreret i denne disciplin. Tilføj discplininen i hovedmenuen, for at registrere træningsresultater");
@@ -362,7 +362,7 @@ public class UserInterface {
 
                 ResultTime resultTimeConverted = clubManagement.convertTime(resultTime);
                 CompetitionResult competitionResult = new CompetitionResult(disciplin, resultTimeConverted, dateOfResult, placement);
-                clubManagement.assignCompetitionResult(swimmer, competitionResult);
+                clubManagement.assignResult(swimmer, competitionResult);
                 IO.println("Stævnesresultat tilføjet!");
             } else {
                 IO.println("Svømmeren er ikke registreret i denne disciplin. Tilføj discplininen i hovedmenuen, for at registrere stævnesresultater");
