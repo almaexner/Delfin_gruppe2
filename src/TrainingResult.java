@@ -1,9 +1,9 @@
 import java.time.LocalDate;
 
 public class TrainingResult {
-    Disciplin disciplin;
-    ResultTime resultTime;
-    LocalDate resultDate;
+    private Disciplin disciplin;
+    private ResultTime resultTime;
+    private LocalDate resultDate;
 
     public TrainingResult(Disciplin disciplin, ResultTime resultTime, LocalDate resultDate){
         this.disciplin = disciplin;
