@@ -8,6 +8,7 @@ public class UserInterface {
     private String managementPassword = "management";
     private String financePassword = "finance";
     private String trainerPassword = "trainer";
+    private boolean isRunning = true;
     private ClubManagement clubManagement;
 
     public UserInterface(ClubManagement clubManagement) {
@@ -15,7 +16,6 @@ public class UserInterface {
     }
 
     public void run() {
-        boolean isRunning = true;
         while (isRunning) {
             int userInput;
             try {
@@ -44,7 +44,6 @@ public class UserInterface {
         String[] passwords = {managementPassword};
         password(passwords);
 
-        boolean isRunning = true;
         while (isRunning) {
             int userInput;
 
@@ -72,7 +71,6 @@ public class UserInterface {
         String[] passwords = {managementPassword, financePassword};
         password(passwords);
 
-        boolean isRunning = true;
         while (isRunning) {
             int userInput;
 
@@ -105,7 +103,6 @@ public class UserInterface {
         String[] passwords = {managementPassword, trainerPassword};
         password(passwords);
 
-        boolean isRunning = true;
         while (isRunning) {
             int userInput;
             try {
@@ -140,7 +137,6 @@ public class UserInterface {
     }
 
     private void memberMenu() {
-        boolean isRunning = true;
         while (isRunning) {
             int userInput;
             try {
