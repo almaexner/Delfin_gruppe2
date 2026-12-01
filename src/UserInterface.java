@@ -5,10 +5,9 @@ import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
-    String managementPassword = "management";
-    String financePassword = "finance";
-    String trainerPassword = "trainer";
-
+    private String managementPassword = "management";
+    private String financePassword = "finance";
+    private String trainerPassword = "trainer";
     private ClubManagement clubManagement;
 
     public UserInterface(ClubManagement clubManagement) {
