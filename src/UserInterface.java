@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
+    String managementPassword = "management";
+    String financePassword = "finance";
+    String trainerPassword = "trainer";
+
     private ClubManagement clubManagement;
 
     public UserInterface(ClubManagement clubManagement) {
@@ -38,6 +42,9 @@ public class UserInterface {
     }
 
     private void managementMenu() {
+        String[] passwords = {managementPassword};
+        password(passwords);
+
         boolean isRunning = true;
         while (isRunning) {
             int userInput;
@@ -63,6 +70,9 @@ public class UserInterface {
     }
 
     private void financeMenu() {
+        String[] passwords = {managementPassword, financePassword};
+        password(passwords);
+
         boolean isRunning = true;
         while (isRunning) {
             int userInput;
@@ -93,6 +103,9 @@ public class UserInterface {
     }
 
     private void trainerMenu() {
+        String[] passwords = {managementPassword, trainerPassword};
+        password(passwords);
+
         boolean isRunning = true;
         while (isRunning) {
             int userInput;
@@ -150,6 +163,26 @@ public class UserInterface {
                 }
                 default -> IO.println("Ugyldigt valg. Prøv igen.");
             }
+        }
+    }
+
+    public void password(String[] passwords) {
+        while (true) {
+            String userTryPassword = IO.readln("Indtast adgangskode: ");
+            boolean correctPassword = false;
+
+            for (String password : passwords) {
+                if (userTryPassword.equals(password)) {
+                    correctPassword = true;
+                    break;
+                }
+            }
+
+            if (correctPassword) {
+                break;
+            }
+
+            IO.println("Forkert adgangskode. Prøv igen.");
         }
     }
 
@@ -353,8 +386,7 @@ public class UserInterface {
                 IO.println("Svømmeren er ikke registreret i denne disciplin. Tilføj discplininen i hovedmenuen, for at registrere træningsresultater");
             }
 
-        }
-        else if (choiceTrainingOrCompetition == 2) {
+        } else if (choiceTrainingOrCompetition == 2) {
             if (swimmer.getDisciplins().contains(disciplin)) {
                 String resultTime = IO.readln("Angiv tid for stævneresultatet i formatet: xx:xx:xx: ");
                 LocalDate dateOfResult = LocalDate.parse(IO.readln("Angiv dato for stævneresultatet i formatet: yyyy-mm-dd:  "));
@@ -512,13 +544,14 @@ public class UserInterface {
             rank++;
         }
     }
-    public void createTrainer(){
+
+    public void createTrainer() {
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         IO.println("Angiv trænerens navn: ");
         String name = scanner.nextLine();
         int trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
-        for (Trainer trainer : clubManagement.getTrainers()){
-            if (trainer.getTrainerId() == trainerId){
+        for (Trainer trainer : clubManagement.getTrainers()) {
+            if (trainer.getTrainerId() == trainerId) {
                 IO.println("Træner med det ID findes allerede. Prøv igen.");
                 return;
             }
@@ -526,16 +559,17 @@ public class UserInterface {
         clubManagement.addTrainer(new Trainer(name, trainerId));
         IO.println("Træner oprettet");
     }
-    public void assignTrainer(){
+
+    public void assignTrainer() {
         int trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
         Team team;
         IO.println("1. Juniohold");
         IO.println("2. Seniorhold");
         int choice = Integer.parseInt(IO.readln("Angiv valg af hold: "));
-        switch (choice){
+        switch (choice) {
             case 1 -> {
                 team = clubManagement.getJuniorTeam();
-                if (clubManagement.assignTrainerToTeam(trainerId, team)){
+                if (clubManagement.assignTrainerToTeam(trainerId, team)) {
                     IO.println("Træner tilføjet til juniorholdet");
                 } else {
                     IO.println("Noget gik galt. Prøv igen");
@@ -543,7 +577,7 @@ public class UserInterface {
             }
             case 2 -> {
                 team = clubManagement.getSeniorTeam();
-                if (clubManagement.assignTrainerToTeam(trainerId, team)){
+                if (clubManagement.assignTrainerToTeam(trainerId, team)) {
                     IO.println("Træner tilføjet til seniorholdet");
                 } else {
                     IO.println("Noget gik galt. Prøv igen");
