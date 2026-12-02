@@ -236,6 +236,19 @@ public class ClubManagementTest {
 //        double resultTime =
 //    }
     @Test
+    void testFitnessSwimmerToCompetetiveSwimmer() {
+        //Arrange
+        ClubManagement clubManagement = new ClubManagement();
+        Member member1 = new FitnessSwimmer("Jabcob lassen", 1, LocalDate.of(1997,11,1), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
+        clubManagement.addMember(member1);
+
+        //Act
+        Member expetedMember = clubManagement.fitnessSwimmerToCompetetiveSwimmer(1);
+
+        //Assert
+        assertInstanceOf(CompetetiveSwimmer.class, expetedMember);
+    }
+    @Test
     void testExpectedIncome() {
         //Arrange
         ClubManagement clubManagement = new ClubManagement();
