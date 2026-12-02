@@ -33,9 +33,10 @@ public class ClubManagement {
         return trainers;
     }
 
-    public void addTrainer(Trainer trainer){
+    public void addTrainer(Trainer trainer) {
         trainers.add(trainer);
     }
+
     public List<CompetetiveSwimmer> getCompetetiveSwimmers() {
         ArrayList<CompetetiveSwimmer> competetiveSwimmers = new ArrayList<>();
         for (Member member : members) {
@@ -210,30 +211,22 @@ public class ClubManagement {
         return expectedIncome;
     }
 
-    public void assignTrainingResult(CompetetiveSwimmer competetiveSwimmer, TrainingResult trainingResult) {
-        List<TrainingResult> results = new ArrayList<>(competetiveSwimmer.getDisciplinResults());
-        Comparator<TrainingResult> resultComparator = new TrainingResultComparator();
-        results.add(trainingResult);
-        results.sort(resultComparator);
-        competetiveSwimmer.setDisciplinResults(results);
-    }
-
-    public void assignCompetitionResult(CompetetiveSwimmer competetiveSwimmer, CompetitionResult competitionResult) {
-        List<CompetitionResult> results = new ArrayList<>(competetiveSwimmer.getCompetitionResults());
-        results.add(competitionResult);
-        results.sort(new CompetitionResultComparator());
-        competetiveSwimmer.setCompetitionResults(results);
+    public void assignResult(CompetetiveSwimmer competetiveSwimmer, Result result) {
+        List<Result> results = new ArrayList<>(competetiveSwimmer.getResults());
+        results.add(result);
+        results.sort(new ResultComparator());
+        competetiveSwimmer.setResults(results);
     }
 
     public ResultTime convertTime(String resultTime) {
         String[] tokens = resultTime.split(":");
-        if (tokens.length == 3){
-        int minutes = Integer.parseInt(tokens[0]);
-        int seconds = Integer.parseInt(tokens[1]);
-        int milliseconds = Integer.parseInt(tokens[2]);
+        if (tokens.length == 3) {
+            int minutes = Integer.parseInt(tokens[0]);
+            int seconds = Integer.parseInt(tokens[1]);
+            int milliseconds = Integer.parseInt(tokens[2]);
 
-        return new ResultTime(minutes, seconds, milliseconds);
-    } else {
+            return new ResultTime(minutes, seconds, milliseconds);
+        } else {
             return null;
         }
     }
@@ -264,47 +257,37 @@ public class ClubManagement {
         return seniorTeam;
     }
 
-    public List<CompetetiveSwimmer> getTopTrainingSwimmers(Team team, Disciplin disciplin, int numberOfSwimmers) {
-        List<CompetetiveSwimmer> competetiveSwimmers = new ArrayList<>();
+    public List<CompetetiveSwimmer> getTopSwimmers(Team team, Disciplin disciplin, int numberOfSwimmers, ResultType resultType) {
         List<CompetetiveSwimmer> topSwimmers = new ArrayList<>();
-
+        List<CompetetiveSwimmer> competetiveSwimmers = new ArrayList<>();
         for (CompetetiveSwimmer competetiveSwimmer : team.getCompetetiveSwimmers()) {
-            if (competetiveSwimmer.getBestTrainingTime(disciplin) != null) {
-                competetiveSwimmers.add(competetiveSwimmer);
+            if (ResultType.TRAINING == resultType) {
+                if (competetiveSwimmer.getBestTrainingTime(disciplin) != null) {
+                    competetiveSwimmers.add(competetiveSwimmer);
+                }
+            } else if ((ResultType.COMPETETIVE) == resultType) {
+                if (competetiveSwimmer.getBestCompetitionTime(disciplin) != null) {
+                    competetiveSwimmers.add(competetiveSwimmer);
+                }
             }
         }
-
-        competetiveSwimmers.sort(new SwimmerTrainingTimeComparator(disciplin));
-
-        for (int i = 0; i < numberOfSwimmers && i < competetiveSwimmers.size(); i++) {
-            topSwimmers.add(competetiveSwimmers.get(i));
+        if (resultType == ResultType.TRAINING) {
+            competetiveSwimmers.sort(new SwimmerCompetitionTimeComparator(disciplin));
+        } else if (resultType == ResultType.COMPETETIVE) {
+            competetiveSwimmers.sort(new SwimmerCompetitionTimeComparator(disciplin));
         }
+        for (int i = 0; i < numberOfSwimmers && i < competetiveSwimmers.size(); i++)
+            topSwimmers.add(competetiveSwimmers.get(i));
+
         return topSwimmers;
     }
 
-    public List<CompetetiveSwimmer> getTopCompetitionSwimmers(Team team, Disciplin disciplin, int numberOfSwimmers) {
-        List<CompetetiveSwimmer> competetiveSwimmers = new ArrayList<>();
-        List<CompetetiveSwimmer> topSwimmers = new ArrayList<>();
-
-        for (CompetetiveSwimmer competetiveSwimmer : team.getCompetetiveSwimmers()) {
-            if (competetiveSwimmer.getBestCompetitionTime(disciplin) != null) {
-                competetiveSwimmers.add(competetiveSwimmer);
-            }
-        }
-
-        competetiveSwimmers.sort(new SwimmerCompetitionTimeComparator(disciplin));
-
-        for (int i = 0; i < numberOfSwimmers && i < competetiveSwimmers.size(); i++) {
-            topSwimmers.add(competetiveSwimmers.get(i));
-        }
-        return topSwimmers;
-    }
-    public boolean assignTrainerToTeam(int trainerId, Team team){
-        if (team == null){
+    public boolean assignTrainerToTeam(int trainerId, Team team) {
+        if (team == null) {
             return false;
         }
-        for (Trainer trainer : trainers){
-            if (trainer.getTrainerId() == trainerId){
+        for (Trainer trainer : trainers) {
+            if (trainer.getTrainerId() == trainerId) {
                 team.setTrainer(trainer);
                 return true;
             }

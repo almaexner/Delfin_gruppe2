@@ -102,9 +102,8 @@ public class UserInterface {
                         "2. Se junior holdet\n" +
                         "3. Se senior holdet\n" +
                         "4. Registrer ny træningstid\n" +
-                        "5. Se bedste træningstider\n" +
-                        "6. Se bedste stævnetider\n" +
-                        "7. Sæt ny træner på hold\n" +
+                        "5. Se bedste svømmetider\n" +
+                        "6. Sæt ny træner på hold\n" +
                         "0. Tilbage til brugermenu\n"));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
@@ -115,9 +114,8 @@ public class UserInterface {
                 case 2 -> showJuniorTeam();
                 case 3 -> showSeniorTeam();
                 case 4 -> createResultTime();
-                case 5 -> showTopTrainingSwimmers();
-                case 6 -> showTopCompetitionSwimmers();
-                case 7 -> assignTrainer();
+                case 5 -> showTopSwimmers();
+                case 6 -> assignTrainer();
                 case 0 -> {
                     return;
                 }
@@ -346,8 +344,8 @@ public class UserInterface {
                 LocalDate dateOfResult = LocalDate.parse(IO.readln("Angiv dato for træningsresultatet i formatet: yyyy-mm-dd:  "));
 
                 ResultTime resultTimeConverted = clubManagement.convertTime(resultTime);
-                TrainingResult trainingResult = new TrainingResult(disciplin, resultTimeConverted, dateOfResult);
-                clubManagement.assignTrainingResult(swimmer, trainingResult);
+                TrainingResult trainingResult = new TrainingResult(disciplin, resultTimeConverted, dateOfResult, ResultType.TRAINING);
+                clubManagement.assignResult(swimmer, trainingResult);
                 IO.println("Træningsresultat tilføjet!");
             } else {
                 IO.println("Svømmeren er ikke registreret i denne disciplin. Tilføj discplininen i hovedmenuen, for at registrere træningsresultater");
@@ -361,8 +359,8 @@ public class UserInterface {
                 int placement = Integer.parseInt(IO.readln("Angiv placering."));
 
                 ResultTime resultTimeConverted = clubManagement.convertTime(resultTime);
-                CompetitionResult competitionResult = new CompetitionResult(disciplin, resultTimeConverted, dateOfResult, placement);
-                clubManagement.assignCompetitionResult(swimmer, competitionResult);
+                CompetitionResult competitionResult = new CompetitionResult(disciplin, resultTimeConverted, dateOfResult, ResultType.COMPETETIVE, placement);
+                clubManagement.assignResult(swimmer, competitionResult);
                 IO.println("Stævnesresultat tilføjet!");
             } else {
                 IO.println("Svømmeren er ikke registreret i denne disciplin. Tilføj discplininen i hovedmenuen, for at registrere stævnesresultater");
@@ -471,33 +469,29 @@ public class UserInterface {
         }
     }
 
-    public void showTopTrainingSwimmers() {
+    public void showTopSwimmers() {
         Team team = chooseTeam();
         Disciplin disciplin = chooseDisciplin();
         int numberOfSwimmers = chooseNumberOfSwimmers();
+        ResultType resultType;
+        int resultTypeChoice;
 
-        List<CompetetiveSwimmer> competetiveSwimmers = clubManagement.getTopTrainingSwimmers(team, disciplin, numberOfSwimmers);
-
-        if (competetiveSwimmers.isEmpty()) {
-            IO.println("Der er ingen træningstider i denne disciplin på holdet.");
+        try {
+            resultTypeChoice = Integer.parseInt(IO.readln("1. træningstider, 2. stævnetider: "));
+        } catch (NumberFormatException e) {
+            IO.println("Indtast et tal");
             return;
         }
-        IO.println(team.getTeamName() + " - " + disciplin);
-
-        int rank = 1;
-        for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
-            IO.println(rank + ". " + competetiveSwimmer.getName() + " (ID " + competetiveSwimmer.getMemberId() + ")");
-            IO.println(competetiveSwimmer.getBestTrainingTime(disciplin));
-            rank++;
+        switch (resultTypeChoice){
+            case 1 -> resultType = ResultType.TRAINING;
+            case 2 -> resultType = ResultType.COMPETETIVE;
+            default -> {
+                IO.println("Ugyldigt valgt. Prøv igen");
+                return;
+            }
         }
-    }
 
-    public void showTopCompetitionSwimmers() {
-        Team team = chooseTeam();
-        Disciplin disciplin = chooseDisciplin();
-        int numberOfSwimmers = chooseNumberOfSwimmers();
-
-        List<CompetetiveSwimmer> competetiveSwimmers = clubManagement.getTopCompetitionSwimmers(team, disciplin, numberOfSwimmers);
+        List<CompetetiveSwimmer> competetiveSwimmers = clubManagement.getTopSwimmers(team, disciplin, numberOfSwimmers, resultType);
 
         if (competetiveSwimmers.isEmpty()) {
             IO.println("Der er ingen konkurrencetider for denne disciplin på holdet.");
@@ -508,7 +502,11 @@ public class UserInterface {
         int rank = 1;
         for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
             IO.println(rank + ". " + competetiveSwimmer.getName() + " (ID " + competetiveSwimmer.getMemberId() + ")");
-            IO.println(competetiveSwimmer.getBestCompetitionTime(disciplin));
+            if (resultType == ResultType.COMPETETIVE){
+                IO.println("Bedste stævnetid: " + competetiveSwimmer.getBestCompetitionTime(disciplin));
+            } else {
+                IO.println("Bedste træningstid: " + competetiveSwimmer.getBestTrainingTime(disciplin));
+            }
             rank++;
         }
     }

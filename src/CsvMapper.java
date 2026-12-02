@@ -86,7 +86,7 @@ public class CsvMapper {
         ResultTime resultTime = clubManagement.convertTime(tokens[2]);
         LocalDate resultDate = LocalDate.parse(tokens[3]);
 
-        return new TrainingResult(disciplin, resultTime, resultDate);
+        return new TrainingResult(disciplin, resultTime, resultDate, ResultType.TRAINING);
     }
 
     public String competitionResultToCsv(CompetetiveSwimmer competetiveSwimmer, CompetitionResult competitionResult) {
@@ -105,6 +105,6 @@ public class CsvMapper {
         LocalDate resultDate = LocalDate.parse(tokens[3]);
         int placement = Integer.parseInt(tokens[4]);
 
-        return new CompetitionResult(disciplin, resultTime, resultDate, placement);
+        return new CompetitionResult(disciplin, resultTime, resultDate, ResultType.COMPETETIVE, placement);
     }
 }

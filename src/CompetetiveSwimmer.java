@@ -6,6 +6,7 @@ public class CompetetiveSwimmer extends Member {
     private List<Disciplin> disciplins = new ArrayList<>();
     private List<CompetitionResult> competitionResults = new ArrayList<>();
     private List<TrainingResult> trainingResults = new ArrayList<>();
+    private List<Result> results = new ArrayList<>();
 
     public CompetetiveSwimmer(String name, int memberId, LocalDate dateOfBirth, MembershipType membershipType, SwimmerAgeType swimmerAgeType) {
         super(name, memberId, dateOfBirth, membershipType, swimmerAgeType);
@@ -23,20 +24,27 @@ public class CompetetiveSwimmer extends Member {
         return disciplins;
     }
 
-    public void setDisciplinResults(List<TrainingResult> trainingResults) {
-        this.trainingResults = trainingResults;
-    }
+//    public void setDisciplinResults(List<TrainingResult> trainingResults) {
+//        this.trainingResults = trainingResults;
+//    }
+//
+//    public void setCompetitionResults(List<CompetitionResult> competitionResults) {
+//        this.competitionResults = competitionResults;
+//    }
+//
+//    public List<CompetitionResult> getCompetitionResults() {
+//        return competitionResults;
+//    }
+//
+//    public List<TrainingResult> getDisciplinResults() {
+//        return trainingResults;
+//    }
 
-    public void setCompetitionResults(List<CompetitionResult> competitionResults) {
-        this.competitionResults = competitionResults;
+    public List<Result> getResults() {
+        return results;
     }
-
-    public List<CompetitionResult> getCompetitionResults() {
-        return competitionResults;
-    }
-
-    public List<TrainingResult> getDisciplinResults() {
-        return trainingResults;
+    public void setResults(List<Result> results){
+        this.results = results;
     }
 
     public ResultTime getBestTrainingTime(Disciplin disciplin) {
