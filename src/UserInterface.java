@@ -50,6 +50,7 @@ public class UserInterface {
             try {
                 userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: \n" +
                         "1. Se alle medlemmer \n" +
+                        "2. Opret ny træner \n" +
                         "0. Tilbage til brugermenu \n"));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
