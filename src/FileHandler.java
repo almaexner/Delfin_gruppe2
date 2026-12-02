@@ -99,7 +99,7 @@ public class FileHandler {
 
             while ((line = reader.readLine()) != null) {
                 String[] tokens = line.split(",", -1);
-                int memberId = Integer.parseInt(tokens[1]);
+                int memberId = Integer.parseInt(tokens[0]);
                 CompetetiveSwimmer competetiveSwimmer = clubManagement.findCompetetiveSwimmerByMemberId(memberId);
 
                 if (competetiveSwimmer != null) {
