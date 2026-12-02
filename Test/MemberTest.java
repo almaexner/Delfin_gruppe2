@@ -1,3 +1,7 @@
+import delfin.domain.FitnessSwimmer;
+import delfin.domain.Member;
+import delfin.domain.MembershipType;
+import delfin.domain.SwimmerAgeType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

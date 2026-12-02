@@ -1,3 +1,11 @@
+import delfin.domain.FitnessSwimmer;
+import delfin.domain.Member;
+import delfin.domain.MembershipType;
+import delfin.domain.SwimmerAgeType;
+import delfin.fees.MemberFee;
+import delfin.fees.PaymentResult;
+import delfin.management.ClubManagement;
+import delfin.ui.UserInterface;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -54,7 +62,7 @@ public class ClubManagementTest {
 
         //Act
         cM.removeMember(member1);
-        // List<Member> expected = List.of(member2, member3);
+        // List<delfin.domain.Member> expected = List.of(member2, member3);
 
         //Assert
         assertEquals(2, cM.getMembers().size()); //Check at den har fjernet 1 medlem og nu har 2 i listen
@@ -166,7 +174,7 @@ public class ClubManagementTest {
         PaymentResult actual2 = cM.createFee(member2);
 
         //Assert
-        assertEquals(PaymentResult.SENIOR_ACTIVE_DISCOUNT, actual1); //Check af PaymentResult er det samme som SwimmerAgeType i makePayment
+        assertEquals(PaymentResult.SENIOR_ACTIVE_DISCOUNT, actual1); //Check af delfin.fees.PaymentResult er det samme som delfin.domain.SwimmerAgeType i makePayment
         assertEquals(1200, cM.getMemberFee(1).getFee());
 
         //Check af at den ikke giver normal senior pris
@@ -228,11 +236,11 @@ public class ClubManagementTest {
 //    @Test
 //    void testCreateAndAssignTrainingResult(){
 //        //Arrange
-//        ClubManagement clubManagement = new ClubManagement();
-//        UserInterface ui = new UserInterface(clubManagement);
-//        CompetetiveSwimmer swimmer = new CompetetiveSwimmer("Jørgen Leth", clubManagement.getNewMemberId(), LocalDate.of(2000, 1,1), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
+//        delfin.management.ClubManagement clubManagement = new delfin.management.ClubManagement();
+//        delfin.ui.UserInterface ui = new delfin.ui.UserInterface(clubManagement);
+//        delfin.domain.CompetetiveSwimmer swimmer = new delfin.domain.CompetetiveSwimmer("Jørgen Leth", clubManagement.getNewMemberId(), LocalDate.of(2000, 1,1), delfin.domain.MembershipType.ACTIVE, delfin.domain.SwimmerAgeType.SENIOR);
 //        //Act
-//        Disciplin disciplin = Disciplin.CRAWL;
+//        delfin.domain.Disciplin disciplin = delfin.domain.Disciplin.CRAWL;
 //        double resultTime =
 //    }
     @Test
