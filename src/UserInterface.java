@@ -117,8 +117,7 @@ public class UserInterface {
             IO.println("2. Se hold");
             IO.println("3. Registrer ny svømmetid");
             IO.println("4. Se bedste svømmetider");
-            IO.println("5. Se bedste svømmetider");
-            IO.println("6. Sæt ny træner på hold");
+            IO.println("5. Sæt ny træner på hold");
             IO.println("0. Tilbage til brugermenu");
             IO.println("===============================");
             try {
