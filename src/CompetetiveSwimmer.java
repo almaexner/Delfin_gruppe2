@@ -50,12 +50,12 @@ public class CompetetiveSwimmer extends Member {
     public ResultTime getBestTrainingTime(Disciplin disciplin) {
         ResultTime bestTime = null;
 
-        for (TrainingResult trainingResult : trainingResults) {
-            if (trainingResult.getDisciplin() == disciplin) {
+        for (Result result : results) {
+            if (result.getDisciplin() == disciplin) {
                 if (bestTime == null) {
-                    bestTime = trainingResult.getResultTime();
-                } else if (trainingResult.getResultTime().convertToMilliseconds() < bestTime.convertToMilliseconds()) {
-                    bestTime = trainingResult.getResultTime();
+                    bestTime = result.getResultTime();
+                } else if (result.getResultTime().convertToMilliseconds() < bestTime.convertToMilliseconds()) {
+                    bestTime = result.getResultTime();
                 }
             }
         }
@@ -65,12 +65,12 @@ public class CompetetiveSwimmer extends Member {
     public ResultTime getBestCompetitionTime(Disciplin disciplin) {
         ResultTime bestTime = null;
 
-        for (CompetitionResult competitionResult : competitionResults) {
-            if (competitionResult.getDisciplin() == disciplin) {
+        for (Result result : results) {
+            if (result.getDisciplin() == disciplin) {
                 if (bestTime == null) {
-                    bestTime = competitionResult.getResultTime();
-                } else if (competitionResult.getResultTime().convertToMilliseconds() < bestTime.convertToMilliseconds()) {
-                    bestTime = competitionResult.getResultTime();
+                    bestTime = result.getResultTime();
+                } else if (result.getResultTime().convertToMilliseconds() < bestTime.convertToMilliseconds()) {
+                    bestTime = result.getResultTime();
                 }
             }
         }
