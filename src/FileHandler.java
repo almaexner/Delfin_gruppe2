@@ -85,9 +85,11 @@ public class FileHandler {
     public void saveTrainingResults(List<CompetetiveSwimmer> competetiveSwimmers) throws IOException {
         try(BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
-                for (TrainingResult trainingResult : competetiveSwimmer.getDisciplinResults()) {
-                    writer.write(mapper.trainingResultToCsv(competetiveSwimmer, trainingResult));
-                    writer.newLine();
+                for (Result result : competetiveSwimmer.getResults()) {
+                    if (result instanceof TrainingResult) {
+                        writer.write(mapper.trainingResultToCsv(competetiveSwimmer, (TrainingResult) result));
+                        writer.newLine();
+                    }
                 }
             }
         }
@@ -103,8 +105,8 @@ public class FileHandler {
                 CompetetiveSwimmer competetiveSwimmer = clubManagement.findCompetetiveSwimmerByMemberId(memberId);
 
                 if (competetiveSwimmer != null) {
-                    TrainingResult trainingResult = mapper.csvToTrainingResult(line, clubManagement);
-                    clubManagement.assignTrainingResult(competetiveSwimmer, trainingResult);
+                    Result result = mapper.csvToTrainingResult(line, clubManagement);
+                    clubManagement.assignResult(competetiveSwimmer, result);
                 }
             }
         }
@@ -113,9 +115,11 @@ public class FileHandler {
     public void saveCompetitionResults(List<CompetetiveSwimmer> competetiveSwimmers) throws IOException {
         try(BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
-                for (CompetitionResult competitionResult : competetiveSwimmer.getCompetitionResults()) {
-                    writer.write(mapper.competitionResultToCsv(competetiveSwimmer, competitionResult));
-                    writer.newLine();
+                for (Result result : competetiveSwimmer.getResults()) {
+                    if (result instanceof CompetitionResult) {
+                        writer.write(mapper.competitionResultToCsv(competetiveSwimmer, (CompetitionResult) result));
+                        writer.newLine();
+                    }
                 }
             }
         }
@@ -131,8 +135,8 @@ public class FileHandler {
                 CompetetiveSwimmer competetiveSwimmer = clubManagement.findCompetetiveSwimmerByMemberId(memberId);
 
                 if(competetiveSwimmer != null) {
-                    CompetitionResult competitionResult = mapper.csvToCompetitionResult(line, clubManagement);
-                    clubManagement.assignCompetitionResult(competetiveSwimmer, competitionResult);
+                    Result result = mapper.csvToCompetitionResult(line, clubManagement);
+                    clubManagement.assignResult(competetiveSwimmer, result);
                 }
             }
         }
