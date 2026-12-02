@@ -18,13 +18,16 @@ public class UserInterface {
     public void run() {
         while (isRunning) {
             int userInput;
+            IO.println("===========");
+            IO.println("1. Ledelse");
+            IO.println("2. Kasserer");
+            IO.println("3. Træner");
+            IO.println("4. Medlem");
+            IO.println("0. Afslut");
+            IO.println("===========");
+
             try {
-                userInput = Integer.parseInt(IO.readln("\nVælg bruger: \n" +
-                        "1. Ledelse\n" +
-                        "2. Kasserer\n" +
-                        "3. Træner\n" +
-                        "4. Medlem\n" +
-                        "0. Afslut \n"));
+                userInput = Integer.parseInt(IO.readln("\nVælg bruger: "));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
                 continue;
@@ -46,12 +49,14 @@ public class UserInterface {
 
         while (isRunning) {
             int userInput;
+            IO.println("===========");
+            IO.println("1. Se alle medlemmer");
+            IO.println("2. Opret ny træner");
+            IO.println("0. Tilbage til brugermnu");
+            IO.println("===========");
 
             try {
-                userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: \n" +
-                        "1. Se alle medlemmer \n" +
-                        "2. Opret ny træner \n" +
-                        "0. Tilbage til brugermenu \n"));
+                userInput = Integer.parseInt(IO.readln("Indtast dit valg: "));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
                 continue;
@@ -74,14 +79,15 @@ public class UserInterface {
 
         while (isRunning) {
             int userInput;
-
+            IO.println("============================");
+            IO.println("1. Se regninger");
+            IO.println("2. Medlemmer i restance");
+            IO.println("3. Se betalte regninger");
+            IO.println("4. Se forventet indkomst");
+            IO.println("0. Tilbage til brugermenu");
+            IO.println("============================");
             try {
-                userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: \n" +
-                        "1. Se regninger\n" +
-                        "2. Medlemmer i restance\n" +
-                        "3. Se betalte regninger\n" +
-                        "4. se forventet indkomst\n" +
-                        "0. Tilbage til brugermenu \n"));
+                userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: "));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
                 continue;
@@ -106,26 +112,27 @@ public class UserInterface {
 
         while (isRunning) {
             int userInput;
+            IO.println("===============================");
+            IO.println("1. Tilføj disciplin til svømmer");
+            IO.println("2. Se hold");
+            IO.println("3. Registrer ny svømmetid");
+            IO.println("4. Se bedste svømmetider");
+            IO.println("5. Se bedste svømmetider");
+            IO.println("6. Sæt ny træner på hold");
+            IO.println("0. Tilbage til brugermenu");
+            IO.println("===============================");
             try {
-                userInput = Integer.parseInt(IO.readln("\nIndtast dit valg:\n" +
-                        "1. Tilføj disciplin til svømmer\n" +
-                        "2. Se junior holdet\n" +
-                        "3. Se senior holdet\n" +
-                        "4. Registrer ny træningstid\n" +
-                        "5. Se bedste svømmetider\n" +
-                        "6. Sæt ny træner på hold\n" +
-                        "0. Tilbage til brugermenu\n"));
+                userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: "));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
                 continue;
             }
             switch (userInput) {
                 case 1 -> addDisciplin();
-                case 2 -> showJuniorTeam();
-                case 3 -> showSeniorTeam();
-                case 4 -> createResultTime();
-                case 5 -> showTopSwimmers();
-                case 6 -> assignTrainer();
+                case 2 -> showTeams();
+                case 3 -> createResultTime();
+                case 4 -> showTopSwimmers();
+                case 5 -> assignTrainer();
                 case 0 -> {
                     return;
                 }
@@ -481,7 +488,26 @@ public class UserInterface {
             IO.println(competetiveSwimmer);
         }
     }
-
+    public void showTeams(){
+        IO.println("1. Juniorhold");
+        IO.println("2. Seniorhold");
+        int userChoice = Integer.parseInt(IO.readln("Angiv hvilket hold, du vil se: "));
+        switch (userChoice){
+            case 1 -> {
+                IO.println("Medlemmer på juniorholdet:");
+                for (CompetetiveSwimmer competetiveSwimmer : clubManagement.getJuniorTeam().getCompetetiveSwimmers()){
+                    IO.println(competetiveSwimmer);
+                }
+            }
+            case 2 -> {
+                IO.println("Medlemmer på seniorholdet");
+                for (CompetetiveSwimmer competetiveSwimmer : clubManagement.getSeniorTeam().getCompetetiveSwimmers()){
+                    IO.println(competetiveSwimmer);
+                }
+            }
+            default -> IO.println("Ugyldigt valg");
+        }
+    }
     public int chooseNumberOfSwimmers() {
         while (true) {
             try {
