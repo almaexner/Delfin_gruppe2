@@ -249,7 +249,7 @@ public class UserInterface {
     }
 
     public void showMemberFeesPayment() {
-        List<MemberFee> feesPayment = feeManagement.getMemberFeesPayment(LocalDate.now());
+        List<MemberFee> feesPayment = feeManagement.getMemberFeesPayment();
 
         if (feesPayment.isEmpty()) {
             IO.println("Ingen betalte regninger.");
