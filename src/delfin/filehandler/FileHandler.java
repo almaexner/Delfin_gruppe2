@@ -2,8 +2,7 @@ package delfin.filehandler;
 
 import delfin.domain.*;
 import delfin.fees.MemberFee;
-import delfin.management.ClubManagement;
-import delfin.management.FeeManagement;
+import delfin.management.*;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -101,7 +100,7 @@ public class FileHandler {
         }
     }
 
-    public void loadTrainingResults(ClubManagement clubManagement) throws IOException {
+    public void loadTrainingResults(ClubManagement clubManagement, TeamManagement teamManagement) throws IOException {
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             String line;
 
@@ -111,8 +110,8 @@ public class FileHandler {
                 CompetetiveSwimmer competetiveSwimmer = clubManagement.findCompetetiveSwimmerByMemberId(memberId);
 
                 if (competetiveSwimmer != null) {
-                    Result result = mapper.csvToTrainingResult(line, clubManagement);
-                    clubManagement.assignResult(competetiveSwimmer, result);
+                    Result result = mapper.csvToTrainingResult(line, teamManagement);
+                    teamManagement.assignResult(competetiveSwimmer, result);
                 }
             }
         }
@@ -131,7 +130,7 @@ public class FileHandler {
         }
     }
 
-    public void loadCompetitionResults(ClubManagement clubManagement) throws IOException {
+    public void loadCompetitionResults(ClubManagement clubManagement, TeamManagement teamManagement) throws IOException {
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             String line;
 
@@ -141,8 +140,8 @@ public class FileHandler {
                 CompetetiveSwimmer competetiveSwimmer = clubManagement.findCompetetiveSwimmerByMemberId(memberId);
 
                 if(competetiveSwimmer != null) {
-                    Result result = mapper.csvToCompetitionResult(line, clubManagement);
-                    clubManagement.assignResult(competetiveSwimmer, result);
+                    Result result = mapper.csvToCompetitionResult(line, teamManagement);
+                    teamManagement.assignResult(competetiveSwimmer, result);
                 }
             }
         }

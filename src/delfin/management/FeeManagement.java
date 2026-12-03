@@ -1,7 +1,6 @@
 package delfin.management;
 
-import delfin.domain.Member;
-import delfin.domain.MembershipType;
+import delfin.domain.*;
 import delfin.fees.*;
 
 import java.time.LocalDate;
@@ -37,7 +36,7 @@ public class FeeManagement {
         return true;
     }
 
-    public PaymentResult createFee(Member member) {
+    public void createFee(Member member) {
         int memberAge = member.calculateAge(member.getDateOfBirth());
         MembershipType membershipType = member.getMembershipType();
         PassiveFeeCalculator passiveFee = new PassiveFeeCalculator();
@@ -45,18 +44,16 @@ public class FeeManagement {
         SeniorFeeCalculator seniorFee = new SeniorFeeCalculator(memberAge);
         if (membershipType.equals(MembershipType.ACTIVE) && (memberAge < 18)) {
             addFee(new MemberFee(member, youthFee.calculateFee(), youthFee.calculateDueDate(LocalDate.now()), false));
-            return PaymentResult.YOUTH_ACTIVE;
+            return;
         }
         if (membershipType.equals(MembershipType.ACTIVE) && (memberAge <= 60)) {
             addFee(new MemberFee(member, seniorFee.calculateFee(), seniorFee.calculateDueDate(LocalDate.now()), false));
-            return PaymentResult.SENIOR_ACTIVE;
+            return;
         }
         if (membershipType.equals(MembershipType.ACTIVE) && (memberAge > 60)) {
             addFee(new MemberFee(member, seniorFee.calculateFee(), seniorFee.calculateDueDate(LocalDate.now()), false));
-            return PaymentResult.SENIOR_ACTIVE_DISCOUNT;
         } else {
             addFee(new MemberFee(member, passiveFee.calculateFee(), passiveFee.calculateDueDate(LocalDate.now()), false));
-            return PaymentResult.PASSIVE;
         }
     }
 
@@ -80,7 +77,7 @@ public class FeeManagement {
         return overdueFees;
     }
 
-    public List<MemberFee> getMemberFeesPayment(LocalDate date) {
+    public List<MemberFee> getMemberFeesPayment() {
         List<MemberFee> feesPayment = new ArrayList<>();
 
         for (MemberFee memberFee : fees) {
