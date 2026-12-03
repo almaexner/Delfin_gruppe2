@@ -2,7 +2,7 @@ package delfin.ui;
 
 import delfin.fees.MemberFee;
 import delfin.domain.*;
-import delfin.management.ClubManagement;
+import delfin.management.*;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
@@ -17,9 +17,13 @@ public class UserInterface {
     private String trainerPassword = "trainer";
     private boolean isRunning = true;
     private ClubManagement clubManagement;
+    private FeeManagement feeManagement;
+    private TeamManagement teamManagement;
 
-    public UserInterface(ClubManagement clubManagement) {
+    public UserInterface(ClubManagement clubManagement, FeeManagement feeManagement, TeamManagement teamManagement) {
         this.clubManagement = clubManagement;
+        this.feeManagement = feeManagement;
+        this.teamManagement = teamManagement;
     }
 
     public void run() {
@@ -204,7 +208,7 @@ public class UserInterface {
                 return;
             }
 
-            List<MemberFee> unpaidFees = clubManagement.getUnpaidFees(memberId);
+            List<MemberFee> unpaidFees = feeManagement.getUnpaidFees(memberId);
             if (unpaidFees.isEmpty()) {
                 IO.println("Du har ingen ubetalte regninger.");
                 return;
@@ -214,7 +218,7 @@ public class UserInterface {
                 IO.println(memberFee);
                 String userAnswer = IO.readln("Vil du betale denne regning? (ja/nej): ");
                 if (userAnswer.equalsIgnoreCase("ja")) {
-                    clubManagement.registerPayment(memberFee);
+                    feeManagement.registerPayment(memberFee);
                     IO.println("Regningen er betalt.");
                 }
             }
@@ -224,17 +228,17 @@ public class UserInterface {
     }
 
     public void showFees() {
-        if (clubManagement.getFees().isEmpty()) {
+        if (feeManagement.getFees().isEmpty()) {
             IO.println("Der er ingen regninger.");
             return;
         }
-        for (MemberFee memberFee : clubManagement.getFees()) {
+        for (MemberFee memberFee : feeManagement.getFees()) {
             IO.println(memberFee);
         }
     }
 
     public void showOverdueFees() {
-        List<MemberFee> overdueFees = clubManagement.getOverdueFees(LocalDate.now());
+        List<MemberFee> overdueFees = feeManagement.getOverdueFees(LocalDate.now());
 
         if (overdueFees.isEmpty()) {
             IO.println("Der er ingen medlemmer i restance.");
@@ -246,7 +250,7 @@ public class UserInterface {
     }
 
     public void showMemberFeesPayment() {
-        List<MemberFee> feesPayment = clubManagement.getMemberFeesPayment(LocalDate.now());
+        List<MemberFee> feesPayment = feeManagement.getMemberFeesPayment();
 
         if (feesPayment.isEmpty()) {
             IO.println("Ingen betalte regninger.");
@@ -258,7 +262,7 @@ public class UserInterface {
     }
 
     public void showExpectedIncome() {
-        int expectedIncome = clubManagement.expectedIncome();
+        int expectedIncome = feeManagement.expectedIncome();
 
         IO.println(expectedIncome);
     }
@@ -291,7 +295,7 @@ public class UserInterface {
         member.setSwimmerAgeType();
 
         clubManagement.addMember(member);
-        clubManagement.createFee(member);
+        feeManagement.createFee(member);
         IO.println("Medlemmet " + member.getName() + ": er oprettet og fået første regning.");
 
     }
@@ -391,7 +395,7 @@ public class UserInterface {
         Disciplin disciplin = chooseDisciplin();
         IO.println("1. Træningsresultat");
         IO.println("2. Stævneresultat");
-        int choiceTrainingOrCompetition = Integer.parseInt(IO.readln("Angiv dit valg her: "));
+        int choiceTrainingOrCompetition;
 
         while (true) {
             try {
@@ -417,9 +421,9 @@ public class UserInterface {
                     }
                 }
 
-                ResultTime resultTimeConverted = clubManagement.convertTime(resultTime);
+                ResultTime resultTimeConverted = teamManagement.convertTime(resultTime);
                 TrainingResult trainingResult = new TrainingResult(disciplin, resultTimeConverted, dateOfResult, ResultType.TRAINING);
-                clubManagement.assignResult(swimmer, trainingResult);
+                teamManagement.assignResult(swimmer, trainingResult);
                 IO.println("Træningsresultat tilføjet!");
             } else {
                 IO.println("Svømmeren er ikke registreret i denne disciplin. Tilføj discplininen i hovedmenuen, for at registrere træningsresultater");
@@ -452,9 +456,9 @@ public class UserInterface {
                     }
                 }
 
-                ResultTime resultTimeConverted = clubManagement.convertTime(resultTime);
+                ResultTime resultTimeConverted = teamManagement.convertTime(resultTime);
                 CompetitionResult competitionResult = new CompetitionResult(disciplin, resultTimeConverted, dateOfResult, ResultType.COMPETETIVE, placement);
-                clubManagement.assignResult(swimmer, competitionResult);
+                teamManagement.assignResult(swimmer, competitionResult);
                 IO.println("Stævnesresultat tilføjet!");
             } else {
                 IO.println("Svømmeren er ikke registreret i denne disciplin. Tilføj discplininen i hovedmenuen, for at registrere stævnesresultater");
@@ -512,10 +516,10 @@ public class UserInterface {
             }
             switch (userInput) {
                 case 1 -> {
-                    return clubManagement.getJuniorTeam();
+                    return teamManagement.getJuniorTeam();
                 }
                 case 2 -> {
-                    return clubManagement.getSeniorTeam();
+                    return teamManagement.getSeniorTeam();
                 }
                 default -> IO.println("Ugyldigt valg. Indtast 1 eller 2.");
             }
@@ -538,13 +542,13 @@ public class UserInterface {
         switch (userChoice) {
             case 1 -> {
                 IO.println("Medlemmer på juniorholdet:");
-                for (CompetetiveSwimmer competetiveSwimmer : clubManagement.getJuniorTeam().getCompetetiveSwimmers()) {
+                for (CompetetiveSwimmer competetiveSwimmer : teamManagement.getJuniorTeam().getCompetetiveSwimmers()) {
                     IO.println(competetiveSwimmer);
                 }
             }
             case 2 -> {
                 IO.println("Medlemmer på seniorholdet");
-                for (CompetetiveSwimmer competetiveSwimmer : clubManagement.getSeniorTeam().getCompetetiveSwimmers()) {
+                for (CompetetiveSwimmer competetiveSwimmer : teamManagement.getSeniorTeam().getCompetetiveSwimmers()) {
                     IO.println(competetiveSwimmer);
                 }
             }
@@ -593,13 +597,13 @@ public class UserInterface {
                 IO.println("Ugyldigt input. Indtast et tal.");
             }
         }
-        for (Trainer trainer : clubManagement.getTrainers()) {
+        for (Trainer trainer : teamManagement.getTrainers()) {
             if (trainer.getTrainerId() == trainerId) {
                 IO.println("Træner med det ID findes allerede. Prøv igen.");
                 return;
             }
         }
-        clubManagement.addTrainer(new Trainer(name, trainerId));
+        teamManagement.addTrainer(new Trainer(name, trainerId));
         IO.println("Træner oprettet");
     }
 
@@ -629,16 +633,16 @@ public class UserInterface {
         }
         switch (choice) {
             case 1 -> {
-                team = clubManagement.getJuniorTeam();
-                if (clubManagement.assignTrainerToTeam(trainerId, team)) {
+                team = teamManagement.getJuniorTeam();
+                if (teamManagement.assignTrainerToTeam(trainerId, team)) {
                     IO.println("Træner tilføjet til juniorholdet");
                 } else {
                     IO.println("Noget gik galt. Prøv igen");
                 }
             }
             case 2 -> {
-                team = clubManagement.getSeniorTeam();
-                if (clubManagement.assignTrainerToTeam(trainerId, team)) {
+                team = teamManagement.getSeniorTeam();
+                if (teamManagement.assignTrainerToTeam(trainerId, team)) {
                     IO.println("Træner tilføjet til seniorholdet");
                 } else {
                     IO.println("Noget gik galt. Prøv igen");

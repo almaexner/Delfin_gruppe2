@@ -2,7 +2,7 @@ package delfin.filehandler;
 
 import delfin.domain.*;
 import delfin.fees.MemberFee;
-import delfin.management.ClubManagement;
+import delfin.management.*;
 
 import java.time.LocalDate;
 
@@ -85,10 +85,10 @@ public class CsvMapper {
                 + separator + trainingResult.getResultDate();
     }
 
-    public TrainingResult csvToTrainingResult(String line, ClubManagement clubManagement) {
+    public TrainingResult csvToTrainingResult(String line,TeamManagement teamManagement) {
         String[] tokens = line.split(separator, -1);
         Disciplin disciplin = Disciplin.valueOf(tokens[1]);
-        ResultTime resultTime = clubManagement.convertTime(tokens[2]);
+        ResultTime resultTime = teamManagement.convertTime(tokens[2]);
         LocalDate resultDate = LocalDate.parse(tokens[3]);
 
         return new TrainingResult(disciplin, resultTime, resultDate, ResultType.TRAINING);
@@ -102,11 +102,11 @@ public class CsvMapper {
                 + separator + competitionResult.getPlacement();
     }
 
-    public CompetitionResult csvToCompetitionResult(String line, ClubManagement clubManagement) {
+    public CompetitionResult csvToCompetitionResult(String line, TeamManagement teamManagement) {
         String[] tokens = line.split(separator, -1);
 
         Disciplin disciplin = Disciplin.valueOf(tokens[1]);
-        ResultTime resultTime = clubManagement.convertTime(tokens[2]);
+        ResultTime resultTime = teamManagement.convertTime(tokens[2]);
         LocalDate resultDate = LocalDate.parse(tokens[3]);
         int placement = Integer.parseInt(tokens[4]);
 
