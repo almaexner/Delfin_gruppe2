@@ -372,7 +372,15 @@ public class UserInterface {
     }
 
     public void createResultTime() {
-        int memberId = Integer.parseInt(IO.readln("Angiv medlemsnummer: "));
+        int memberId;
+        while (true) {
+            try {
+                memberId = Integer.parseInt(IO.readln("Angiv medlemsnummer: "));
+                break;
+            } catch (NumberFormatException e) {
+                IO.println("Medlemsnummer skal være et tal. prøv igen");
+            }
+        }
         CompetetiveSwimmer swimmer = clubManagement.findCompetetiveSwimmerByMemberId(memberId);
         if (swimmer == null) {
             IO.println("Medlem ikke fundet.");
@@ -383,10 +391,30 @@ public class UserInterface {
         IO.println("1. Træningsresultat");
         IO.println("2. Stævneresultat");
         int choiceTrainingOrCompetition = Integer.parseInt(IO.readln("Angiv dit valg her: "));
+
+        while (true) {
+            try {
+                choiceTrainingOrCompetition = Integer.parseInt(IO.readln("Tryk 1 for træningsresultat eller 2 for stævneresultat"));
+                if (choiceTrainingOrCompetition == 1 || choiceTrainingOrCompetition == 2) {
+                    break;
+                }
+                IO.println("Du skal vælge 1 eller 2.");
+            } catch (NumberFormatException e) {
+                IO.println("Ugyldigt valg. Prøv igen.");
+            }
+        }
         if (choiceTrainingOrCompetition == 1) {
             if (swimmer.getDisciplins().contains(disciplin)) {
                 String resultTime = IO.readln("Angiv tid for trnæningsresultatet i formatet: xx:xx:xx: ");
-                LocalDate dateOfResult = LocalDate.parse(IO.readln("Angiv dato for træningsresultatet i formatet: yyyy-mm-dd:  "));
+                LocalDate dateOfResult;
+                while(true) {
+                    try {
+                        dateOfResult = LocalDate.parse(IO.readln("Angiv dato for træningsresultatet i formatet: yyyy-mm-dd:  "));
+                        break;
+                    } catch (DateTimeParseException e) {
+                        IO.println("Ugyldig dato. Husk at brug formatet YYYY-MM-DD");
+                    }
+                }
 
                 ResultTime resultTimeConverted = clubManagement.convertTime(resultTime);
                 TrainingResult trainingResult = new TrainingResult(disciplin, resultTimeConverted, dateOfResult, ResultType.TRAINING);
@@ -399,8 +427,29 @@ public class UserInterface {
         } else if (choiceTrainingOrCompetition == 2) {
             if (swimmer.getDisciplins().contains(disciplin)) {
                 String resultTime = IO.readln("Angiv tid for stævneresultatet i formatet: xx:xx:xx: ");
-                LocalDate dateOfResult = LocalDate.parse(IO.readln("Angiv dato for stævneresultatet i formatet: yyyy-mm-dd:  "));
-                int placement = Integer.parseInt(IO.readln("Angiv placering."));
+                LocalDate dateOfResult;
+                while(true) {
+                    try {
+                        dateOfResult = LocalDate.parse(IO.readln("Angiv dato for stævneresultatet i formatet: yyyy-mm-dd:  "));
+                        break;
+                    } catch (DateTimeParseException e) {
+                        IO.println("Ugyldig dato. Husk at brug formatet YYYY-MM-DD");
+                    }
+                }
+                int placement;
+
+                while (true) {
+                    try {
+                        placement = Integer.parseInt(IO.readln("Angiv placering."));
+
+                        if (placement > 0) {
+                            break;
+                        }
+                        IO.println("Placering kan ikke være 0 eller et minus tal.");
+                    } catch (NumberFormatException e) {
+                        IO.println("Indtast et tal. Prøv igen.");
+                    }
+                }
 
                 ResultTime resultTimeConverted = clubManagement.convertTime(resultTime);
                 CompetitionResult competitionResult = new CompetitionResult(disciplin, resultTimeConverted, dateOfResult, ResultType.COMPETETIVE, placement);
@@ -472,48 +521,29 @@ public class UserInterface {
         }
     }
 
-    public void showJuniorTeam() {
-        Team team = clubManagement.getJuniorTeam();
-        IO.println(team.getTeamName());
-
-        if (team.getCompetetiveSwimmers().isEmpty()) {
-            IO.println("Der er ingen svømmere på junior holdet");
-            return;
-        }
-
-        for (CompetetiveSwimmer competetiveSwimmer : team.getCompetetiveSwimmers()) {
-            IO.println(competetiveSwimmer);
-        }
-    }
-
-    public void showSeniorTeam() {
-        Team team = clubManagement.getSeniorTeam();
-        IO.println(team.getTeamName());
-
-        if (team.getCompetetiveSwimmers().isEmpty()) {
-            IO.println("Der er ingen svømmere på senior holdet");
-            return;
-        }
-
-
-        for (CompetetiveSwimmer competetiveSwimmer : team.getCompetetiveSwimmers()) {
-            IO.println(competetiveSwimmer);
-        }
-    }
-    public void showTeams(){
+    public void showTeams() {
         IO.println("1. Juniorhold");
         IO.println("2. Seniorhold");
-        int userChoice = Integer.parseInt(IO.readln("Angiv hvilket hold, du vil se: "));
-        switch (userChoice){
+        int userChoice;
+
+        while (true) {
+            try {
+                userChoice = Integer.parseInt(IO.readln("Angiv hvilket hold, du vil se: "));
+                break;
+            } catch (NumberFormatException e) {
+                IO.println("Ugyldigt valg. Prøv igen.");
+            }
+        }
+        switch (userChoice) {
             case 1 -> {
                 IO.println("Medlemmer på juniorholdet:");
-                for (CompetetiveSwimmer competetiveSwimmer : clubManagement.getJuniorTeam().getCompetetiveSwimmers()){
+                for (CompetetiveSwimmer competetiveSwimmer : clubManagement.getJuniorTeam().getCompetetiveSwimmers()) {
                     IO.println(competetiveSwimmer);
                 }
             }
             case 2 -> {
                 IO.println("Medlemmer på seniorholdet");
-                for (CompetetiveSwimmer competetiveSwimmer : clubManagement.getSeniorTeam().getCompetetiveSwimmers()){
+                for (CompetetiveSwimmer competetiveSwimmer : clubManagement.getSeniorTeam().getCompetetiveSwimmers()) {
                     IO.println(competetiveSwimmer);
                 }
             }
@@ -551,7 +581,7 @@ public class UserInterface {
             IO.println("Indtast et tal");
             return;
         }
-        switch (resultTypeChoice){
+        switch (resultTypeChoice) {
             case 1 -> resultType = ResultType.TRAINING;
             case 2 -> resultType = ResultType.COMPETETIVE;
             default -> {
@@ -571,7 +601,7 @@ public class UserInterface {
         int rank = 1;
         for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
             IO.println(rank + ". " + competetiveSwimmer.getName() + " (ID " + competetiveSwimmer.getMemberId() + ")");
-            if (resultType == ResultType.COMPETETIVE){
+            if (resultType == ResultType.COMPETETIVE) {
                 IO.println("Bedste stævnetid: " + competetiveSwimmer.getBestCompetitionTime(disciplin));
             } else {
                 IO.println("Bedste træningstid: " + competetiveSwimmer.getBestTrainingTime(disciplin));
@@ -584,7 +614,15 @@ public class UserInterface {
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         IO.println("Angiv trænerens navn: ");
         String name = scanner.nextLine();
-        int trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
+        int trainerId;
+        while (true) {
+            try {
+                trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
+                break;
+            } catch (NumberFormatException e) {
+                IO.println("Ugyldigt input. Indtast et tal.");
+            }
+        }
         for (Trainer trainer : clubManagement.getTrainers()) {
             if (trainer.getTrainerId() == trainerId) {
                 IO.println("Træner med det ID findes allerede. Prøv igen.");
@@ -596,11 +634,29 @@ public class UserInterface {
     }
 
     public void assignTrainer() {
-        int trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
+        int trainerId;
+
+        while (true) {
+            try {
+                trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
+                break;
+            } catch (NumberFormatException e) {
+                IO.println("Ugyldigt input. Indtast et tal.");
+            }
+        }
         Team team;
         IO.println("1. Juniohold");
         IO.println("2. Seniorhold");
-        int choice = Integer.parseInt(IO.readln("Angiv valg af hold: "));
+        int choice;
+
+        while (true) {
+            try {
+                choice = Integer.parseInt(IO.readln("Angiv valg af hold: "));
+                break;
+            } catch (NumberFormatException e) {
+                IO.println("Ugyldigt valg.");
+            }
+        }
         switch (choice) {
             case 1 -> {
                 team = clubManagement.getJuniorTeam();
