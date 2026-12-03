@@ -1,16 +1,11 @@
-import delfin.domain.FitnessSwimmer;
-import delfin.domain.Member;
-import delfin.domain.MembershipType;
-import delfin.domain.SwimmerAgeType;
-import delfin.fees.MemberFee;
-import delfin.fees.PaymentResult;
+import delfin.domain.*;
+import delfin.fees.*;
 import delfin.management.ClubManagement;
 import delfin.ui.UserInterface;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
