@@ -21,6 +21,6 @@ public class ResultTime {
     @Override
     public String toString(){
         return String.format("""
-                Tid: %d:%d:%d""", this.minutes, this.seconds, this.milliseconds);
+                %d:%d:%d""", this.minutes, this.seconds, this.milliseconds);
     }
 }

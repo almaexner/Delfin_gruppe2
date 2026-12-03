@@ -30,8 +30,9 @@ public abstract class Result {
 
     @Override
     public String toString(){
-        return "Tid: " + this.resultTime + "\n"
-                + "delfin.domain.Disciplin: " + this.disciplin + "\n"
+        return "Resultattype: " + this.resultType + "\n"
+                + "Tid: " + this.resultTime + "\n"
+                + "Disciplin: " + this.disciplin + "\n"
                 + "Dato: " + this.resultDate;
     }
 }
