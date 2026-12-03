@@ -19,26 +19,21 @@ public class UserInterface {
     private ClubManagement clubManagement;
     private FeeManagement feeManagement;
     private TeamManagement teamManagement;
+    private Print print;
 
-    public UserInterface(ClubManagement clubManagement, FeeManagement feeManagement, TeamManagement teamManagement) {
+    public UserInterface(ClubManagement clubManagement, FeeManagement feeManagement, TeamManagement teamManagement, Print print) {
         this.clubManagement = clubManagement;
         this.feeManagement = feeManagement;
         this.teamManagement = teamManagement;
+        this.print = print;
     }
 
     public void run() {
         while (isRunning) {
             int userInput;
-            IO.println("===========");
-            IO.println("1. Ledelse");
-            IO.println("2. Kasserer");
-            IO.println("3. Træner");
-            IO.println("4. Medlem");
-            IO.println("0. Afslut");
-            IO.println("===========");
-
+            print.showStartMenu();
             try {
-                userInput = Integer.parseInt(IO.readln("\nVælg bruger: "));
+                userInput = Integer.parseInt(IO.readln("\nAngiv valg: "));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
                 continue;
@@ -60,12 +55,7 @@ public class UserInterface {
 
         while (isRunning) {
             int userInput;
-            IO.println("===========");
-            IO.println("1. Se alle medlemmer");
-            IO.println("2. Opret ny træner");
-            IO.println("0. Tilbage til brugermnu");
-            IO.println("===========");
-
+            print.showManagementMenu();
             try {
                 userInput = Integer.parseInt(IO.readln("Indtast dit valg: "));
             } catch (NumberFormatException e) {
@@ -90,13 +80,7 @@ public class UserInterface {
 
         while (isRunning) {
             int userInput;
-            IO.println("============================");
-            IO.println("1. Se regninger");
-            IO.println("2. Medlemmer i restance");
-            IO.println("3. Se betalte regninger");
-            IO.println("4. Se forventet indkomst");
-            IO.println("0. Tilbage til brugermenu");
-            IO.println("============================");
+            print.showFinanceMenu();
             try {
                 userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: "));
             } catch (NumberFormatException e) {
@@ -123,14 +107,7 @@ public class UserInterface {
 
         while (isRunning) {
             int userInput;
-            IO.println("===============================");
-            IO.println("1. Tilføj disciplin til svømmer");
-            IO.println("2. Se hold");
-            IO.println("3. Registrer ny svømmetid");
-            IO.println("4. Se bedste svømmetider");
-            IO.println("5. Sæt ny træner på hold");
-            IO.println("0. Tilbage til brugermenu");
-            IO.println("===============================");
+            print.showTrainerMenu();
             try {
                 userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: "));
             } catch (NumberFormatException e) {
@@ -155,12 +132,7 @@ public class UserInterface {
     private void memberMenu() {
         while (isRunning) {
             int userInput;
-            IO.println("=================");
-            IO.println("1. Opret ny svømmer");
-            IO.println("2. Ændrer medlemsstatus (aktiv/passiv)");
-            IO.println("3. Betal kontingent");
-            IO.println("0. Tilbage til brugermenu");
-            IO.println("=================");
+            print.showMemberMenu();
             try {
                 userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: "));
             } catch (NumberFormatException e) {
@@ -223,7 +195,7 @@ public class UserInterface {
                 }
             }
         } catch (NumberFormatException e) {
-            IO.println("Medlems Id skal være et tal");
+            IO.println("MedlemsID skal være et tal");
         }
     }
 
@@ -263,8 +235,9 @@ public class UserInterface {
 
     public void showExpectedIncome() {
         int expectedIncome = feeManagement.expectedIncome();
-
-        IO.println(expectedIncome);
+        IO.println("Forventet indkomst:");
+        IO.println("------------------");
+        IO.println("Beløb " + expectedIncome + " kr.");
     }
 
     private void createMember() {
@@ -296,21 +269,22 @@ public class UserInterface {
 
         clubManagement.addMember(member);
         feeManagement.createFee(member);
-        IO.println("Medlemmet " + member.getName() + ": er oprettet og fået første regning.");
+        IO.println("Medlemmet: " + member.getName() + " er oprettet og fået første regning.");
 
     }
 
     private MembershipType chooseMembershipStatus() {
         while (true) {
-            String userInput = IO.readln("Vælg aktivitetsstatus: \n" +
-                    "1. Aktiv\n" +
-                    "2. Passiv\n");
-            if (userInput.equals("1")) {
-                return MembershipType.ACTIVE;
-            } else if (userInput.equals("2")) {
-                return MembershipType.PASSIVE;
-            } else {
-                IO.println("Ugyldigt valg");
+            print.showChooseMembershipTypeMenu();
+            int userInput = Integer.parseInt(IO.readln("Vælg aktivitetsstatus: "));
+            switch (userInput){
+                case 1 -> {
+                    return MembershipType.ACTIVE;
+                }
+                case 2 -> {
+                    return MembershipType.PASSIVE;
+                }
+                default -> IO.println("Ugyldigt valg. Prøv igen");
             }
         }
     }
@@ -393,8 +367,7 @@ public class UserInterface {
         }
 
         Disciplin disciplin = chooseDisciplin();
-        IO.println("1. Træningsresultat");
-        IO.println("2. Stævneresultat");
+        print.showResultTypeMenu();
         int choiceTrainingOrCompetition;
 
         while (true) {
@@ -471,13 +444,7 @@ public class UserInterface {
     public Disciplin chooseDisciplin() {
         while (true) {
             int userInput;
-            IO.println("==============");
-            IO.println("1. Butterfly");
-            IO.println("2. Crawl");
-            IO.println("3. Rygcrawl");
-            IO.println("4 Brystsvømning");
-            IO.println("==============");
-
+            print.showChooseDisciplinMenu();
             try {
                 userInput = Integer.parseInt(IO.readln("Vælg disciplin: "));
             } catch (NumberFormatException e) {
@@ -506,8 +473,7 @@ public class UserInterface {
     public Team chooseTeam() {
         while (true) {
             int userInput;
-            IO.println("1. Juniorhold");
-            IO.println("2. Seniorhold");
+            print.showTeamsMenu();
             try {
                 userInput = Integer.parseInt(IO.readln("Vælg hold: "));
             } catch (NumberFormatException e) {
@@ -527,8 +493,7 @@ public class UserInterface {
     }
 
     public void showTeams() {
-        IO.println("1. Juniorhold");
-        IO.println("2. Seniorhold");
+        print.showTeamsMenu();
         int userChoice;
 
         while (true) {
@@ -572,9 +537,7 @@ public class UserInterface {
     }
 
     public void showTopSwimmers() {
-        IO.println("Hvilken menu vil du tilgå?");
-        IO.println("1. Medlem");
-        IO.println("2. Hold");
+        print.showTopSwimmersMenu();
         int choiceMemberOrTeam = Integer.parseInt(IO.readln("Angiv dit valg: "));
 
         switch (choiceMemberOrTeam) {
@@ -588,23 +551,9 @@ public class UserInterface {
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         IO.println("Angiv trænerens navn: ");
         String name = scanner.nextLine();
-        int trainerId;
-        while (true) {
-            try {
-                trainerId = Integer.parseInt(IO.readln("Angiv trainerID: "));
-                break;
-            } catch (NumberFormatException e) {
-                IO.println("Ugyldigt input. Indtast et tal.");
-            }
-        }
-        for (Trainer trainer : teamManagement.getTrainers()) {
-            if (trainer.getTrainerId() == trainerId) {
-                IO.println("Træner med det ID findes allerede. Prøv igen.");
-                return;
-            }
-        }
+        int trainerId = teamManagement.getNewTrainerId();
         teamManagement.addTrainer(new Trainer(name, trainerId));
-        IO.println("Træner oprettet");
+        IO.println("Træner oprettet med følgende ID: " + trainerId);
     }
 
     public void assignTrainer() {
@@ -619,8 +568,7 @@ public class UserInterface {
             }
         }
         Team team;
-        IO.println("1. Juniohold");
-        IO.println("2. Seniorhold");
+        print.showTeamsMenu();
         int choice;
 
         while (true) {
@@ -662,9 +610,7 @@ public class UserInterface {
                 IO.println("Ugyldigt valg. Indtast et tal");
             }
         }
-        IO.println("1. Træningstider");
-        IO.println("2. Stævnetider");
-        IO.println("3. Begge");
+        print.showResultTypeMenu();
         choiceResultType = Integer.parseInt(IO.readln("Angiv valg:"));
 
         List<Result> results = new ArrayList<>(teamManagement.getBestTimeForSwimmer(memberId, choiceResultType));
@@ -681,8 +627,7 @@ public class UserInterface {
         ResultType resultType;
         int resultTypeChoice;
 
-        IO.println("1. Træningstider");
-        IO.println("2. Stævnetider");
+        print.showResultTypeMenu();
         try {
             resultTypeChoice = Integer.parseInt(IO.readln("Angiv dit valg: "));
         } catch (NumberFormatException e) {

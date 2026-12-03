@@ -10,6 +10,7 @@ public class CsvMapper {
 
     private String separator = ",";
 
+    //Fitness swimmer
     public FitnessSwimmer csvToFitnessSwimmer(String line) {
         String[] tokens = line.split(separator, -1);
         String name = tokens[0];
@@ -28,6 +29,7 @@ public class CsvMapper {
                 + separator + fitnessSwimmer.getSwimmerAgeType();
     }
 
+    //Competetive swimmer
     public CompetetiveSwimmer csvToCompeteiveSwimmer(String line) {
         String[] tokens = line.split(separator, 6);
         String name = tokens[0];
@@ -58,6 +60,7 @@ public class CsvMapper {
                 + separator + competetiveSwimmer.getDisciplins();
     }
 
+    // Member fees
     public String memberFeeToCsv(MemberFee memberFee) {
         return memberFee.getMember().getMemberId()
                 + separator + memberFee.getFee()
@@ -78,6 +81,7 @@ public class CsvMapper {
         return new MemberFee(member, fee, dueDate, paid);
     }
 
+    // Training results
     public String trainingResultToCsv(CompetetiveSwimmer competetiveSwimmer, TrainingResult trainingResult) {
         return competetiveSwimmer.getMemberId()
                 + separator + trainingResult.getDisciplin()
@@ -94,6 +98,7 @@ public class CsvMapper {
         return new TrainingResult(disciplin, resultTime, resultDate, ResultType.TRAINING);
     }
 
+    // Competition results
     public String competitionResultToCsv(CompetetiveSwimmer competetiveSwimmer, CompetitionResult competitionResult) {
         return competetiveSwimmer.getMemberId()
                 + separator + competitionResult.getDisciplin()
@@ -111,5 +116,15 @@ public class CsvMapper {
         int placement = Integer.parseInt(tokens[4]);
 
         return new CompetitionResult(disciplin, resultTime, resultDate, ResultType.COMPETETIVE, placement);
+    }
+
+    // Trainer
+    public String trainerToCsv(Trainer trainer){
+        return trainer.getName() + separator + trainer.getTrainerId();
+    }
+
+    public Trainer csvToTrainer(String line){
+        String[] tokens = line.split(separator, -1);
+        return new Trainer(tokens[0], Integer.parseInt(tokens[1]));
     }
 }

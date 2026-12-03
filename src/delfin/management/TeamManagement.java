@@ -1,10 +1,13 @@
 package delfin.management;
 
+import delfin.comparators.MemberNameComparator;
 import delfin.comparators.ResultComparator;
 import delfin.comparators.SwimmerCompetitionTimeComparator;
+import delfin.comparators.SwimmerTrainingTimeComparator;
 import delfin.domain.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class TeamManagement {
@@ -88,7 +91,7 @@ public class TeamManagement {
             }
         }
         if (resultType == ResultType.TRAINING) {
-            competetiveSwimmers.sort(new SwimmerCompetitionTimeComparator(disciplin));
+            competetiveSwimmers.sort(new SwimmerTrainingTimeComparator(disciplin));
             IO.println("lort");
         } else if (resultType == ResultType.COMPETETIVE) {
             competetiveSwimmers.sort(new SwimmerCompetitionTimeComparator(disciplin));
@@ -121,24 +124,37 @@ public class TeamManagement {
         }
         assert swimmer != null;
         List<Result> newResults = new ArrayList<>();
-        if (choiceResultType == 1){
-            for (Result result : swimmer.getResults()){
-                if (result instanceof TrainingResult){
-                    newResults.add(result);
+        switch (choiceResultType){
+            case 1 -> {
+                for (Result result : swimmer.getResults()){
+                    if (result instanceof TrainingResult){
+                        newResults.add(result);
+                    }
                 }
             }
-        }
-        if (choiceResultType == 2){
-            for (Result result : swimmer.getResults()){
-                if (result instanceof CompetitionResult){
-                    newResults.add(result);
+            case 2 -> {
+                for (Result result : swimmer.getResults()){
+                    if (result instanceof CompetitionResult){
+                        newResults.add(result);
+                    }
                 }
             }
-        } else if (choiceResultType == 3) {
-            newResults.addAll(swimmer.getResults());
+            case 3 -> newResults.addAll(swimmer.getResults());
+            default -> IO.println("Ugyldigt valg. Prøv igen");
         }
         newResults.sort(new ResultComparator());
         return newResults;
+    }
+
+    public int getNewTrainerId(){
+        int highestTrainerId = 0;
+
+        for (Trainer trainer : trainers) {
+            if (trainer.getTrainerId() > highestTrainerId) {
+                highestTrainerId = trainer.getTrainerId();
+            }
+        }
+        return highestTrainerId + 1;
     }
 }
 
