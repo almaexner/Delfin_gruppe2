@@ -3,6 +3,7 @@ package delfin.fees;
 import delfin.domain.Member;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 public class MemberFee {
     private LocalDate dueDate;
@@ -52,5 +53,17 @@ public class MemberFee {
                 "Beløb: " + fee + "\n" +
                 "Betalingsfrist: " + dueDate +
                 "\n Status: " + status;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        MemberFee memberFee = (MemberFee) o;
+        return fee == memberFee.fee && paid == memberFee.paid && Objects.equals(dueDate, memberFee.dueDate) && Objects.equals(member, memberFee.member);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(dueDate, member, fee, paid);
     }
 }

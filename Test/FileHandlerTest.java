@@ -20,12 +20,13 @@ public class FileHandlerTest {
     @TempDir
             Path tempDir;
     ClubManagement clubManagement;
-    FeeManagement feeManagement;
+    FeeManagement feeManagement = new FeeManagement();
     FileHandler fileHandler;
     List<Member> members;
     List<FitnessSwimmer> fitnessSwimmers;
     List<CompetetiveSwimmer> competetiveSwimmers;
     Path path;
+
 
     @BeforeEach
     public void setup(){

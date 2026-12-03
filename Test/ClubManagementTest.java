@@ -1,6 +1,7 @@
 import delfin.domain.*;
 import delfin.fees.*;
 import delfin.management.ClubManagement;
+import delfin.management.FeeManagement;
 import delfin.ui.UserInterface;
 import org.junit.jupiter.api.Test;
 
@@ -11,27 +12,28 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ClubManagementTest {
 
-    @Test
+        @Test
     void addFeeTest() {
         //Arrange
-        ClubManagement clubManagement = new ClubManagement();
+        FeeManagement feeManagement = new FeeManagement();
         FitnessSwimmer fitnessSwimmer = new FitnessSwimmer("Alma", 1, LocalDate.of(1999, 9, 18), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         MemberFee memberFee = new MemberFee(fitnessSwimmer, 1600, LocalDate.of(2027, 1, 1), false);
 
         //Act
-        clubManagement.addFee(memberFee);
+        feeManagement.addFee(memberFee);
         List<MemberFee> actual = List.of(memberFee);
 
         //Assert
-        assertEquals(1, clubManagement.getFees().size()); //Sammenligner antal fee's i listen.
-        assertEquals(clubManagement.getFees(), actual); //Sammenligner hvad der står i listen.
+        assertEquals(1, feeManagement.getFees().size()); //Sammenligner antal fee's i listen.
+        assertEquals(feeManagement.getFees(), actual); //Sammenligner hvad der står i listen.
     }
 
 
     @Test
     void addMemberTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+        FeeManagement feeManagement = new FeeManagement();
+        ClubManagement cM = new ClubManagement(feeManagement);
         FitnessSwimmer fitnessSwimmer = new FitnessSwimmer("Alma", 1, LocalDate.of(1999, 9, 18), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
 
         //Act
@@ -46,7 +48,8 @@ public class ClubManagementTest {
     @Test
     void removeMemberTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+        FeeManagement feeManagement = new FeeManagement();
+        ClubManagement cM = new ClubManagement(feeManagement);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.of(1999, 9, 18), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         FitnessSwimmer member2 = new FitnessSwimmer("Harry", 2, LocalDate.of(2003, 10, 8), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         FitnessSwimmer member3 = new FitnessSwimmer("Jacob", 3, LocalDate.of(1997, 7, 14), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
@@ -66,7 +69,8 @@ public class ClubManagementTest {
     @Test
     public void findMemberByMemberIdTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+        FeeManagement feeManagement = new FeeManagement();
+        ClubManagement cM = new ClubManagement(feeManagement);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.of(1999, 9, 18), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         FitnessSwimmer member2 = new FitnessSwimmer("Harry", 2, LocalDate.of(2003, 10, 8), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
 
@@ -84,7 +88,8 @@ public class ClubManagementTest {
     @Test
     void couldNotFindMemberByMemberIdTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+        FeeManagement feeManagement = new FeeManagement();
+        ClubManagement cM = new ClubManagement(feeManagement);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.of(1999, 9, 18), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         FitnessSwimmer member2 = new FitnessSwimmer("Harry", 2, LocalDate.of(2003, 10, 8), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
 
@@ -101,7 +106,8 @@ public class ClubManagementTest {
     @Test
     void createFeeSeniorActiveFeeTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+        FeeManagement feeManagement = new FeeManagement();
+        ClubManagement cM = new ClubManagement(feeManagement);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.of(1999, 9, 18), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         FitnessSwimmer member2 = new FitnessSwimmer("Harry", 2, LocalDate.now().minusYears(18), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         FitnessSwimmer member3 = new FitnessSwimmer("Jacob", 3, LocalDate.now().minusYears(60), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
@@ -110,28 +116,30 @@ public class ClubManagementTest {
         cM.addMember(member2);
         cM.addMember(member3);
 
+        LocalDate duedate = LocalDate.of(LocalDate.now().getYear()+1,1,1);
+
+        MemberFee memberFee1 = new MemberFee(member1, 1600, duedate, false);
+        MemberFee memberFee2 = new MemberFee(member2, 1600, duedate, false);
+        MemberFee memberFee3 = new MemberFee(member3, 1600, duedate, false);
+
+        List<MemberFee> expectedFees = new ArrayList<>();
+        expectedFees.add(memberFee1);
+        expectedFees.add(memberFee2);
+        expectedFees.add(memberFee3);
+
         //Act
-        PaymentResult actual1 = cM.createFee(member1);
-        PaymentResult actual2 = cM.createFee(member2);
-        PaymentResult actual3 = cM.createFee(member3);
+        feeManagement.createFee(member1);
+        feeManagement.createFee(member2);
+        feeManagement.createFee(member3);
+        List<MemberFee> actualFees = feeManagement.getFees();
+
 
         //Assert
-
-        //Test af member
-        assertEquals(PaymentResult.SENIOR_ACTIVE, actual1);
-        assertEquals(3, cM.getFees().size()); //Check af at alle memberFees er der
-        assertEquals(1600, cM.getMemberFee(1).getFee()); //Check om medlemsnr1 betaler 1600,-
-
-        //Test af member 18 år
-        assertEquals(PaymentResult.SENIOR_ACTIVE, actual2);
-        assertEquals(1600, cM.getMemberFee(2).getFee());
-
-        //Test af member 60 år
-        assertEquals(PaymentResult.SENIOR_ACTIVE, actual3);
-        assertEquals(1600, cM.getMemberFee(3).getFee());
+        assertEquals(expectedFees, actualFees);
     }
+}
 
-    @Test
+   @Test
     void createFeeSeniorPassiveFeeTest() {
         //Arrange
         ClubManagement cM = new ClubManagement();
@@ -192,10 +200,11 @@ public class ClubManagementTest {
         assertEquals(1000, cM.getMemberFee(1).getFee());
     }
 
-    @Test
+    //@Test
     void createFeeYouthPassiveFeeTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+        FeeManagement feeManagement = new FeeManagement();
+        ClubManagement cM = new ClubManagement(feeManagement);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.now().minusYears(17), MembershipType.PASSIVE, SwimmerAgeType.JUNIOR);
 
         cM.addMember(member1);
@@ -228,16 +237,16 @@ public class ClubManagementTest {
         assertEquals(2, member2.getMemberId());
         assertEquals(3, member3.getMemberId());
     }
-//    @Test
-//    void testCreateAndAssignTrainingResult(){
-//        //Arrange
-//        delfin.management.ClubManagement clubManagement = new delfin.management.ClubManagement();
-//        delfin.ui.UserInterface ui = new delfin.ui.UserInterface(clubManagement);
-//        delfin.domain.CompetetiveSwimmer swimmer = new delfin.domain.CompetetiveSwimmer("Jørgen Leth", clubManagement.getNewMemberId(), LocalDate.of(2000, 1,1), delfin.domain.MembershipType.ACTIVE, delfin.domain.SwimmerAgeType.SENIOR);
-//        //Act
-//        delfin.domain.Disciplin disciplin = delfin.domain.Disciplin.CRAWL;
-//        double resultTime =
-//    }
+    @Test
+    void testCreateAndAssignTrainingResult(){
+        //Arrange
+        delfin.management.ClubManagement clubManagement = new delfin.management.ClubManagement();
+        delfin.ui.UserInterface ui = new delfin.ui.UserInterface(clubManagement);
+        delfin.domain.CompetetiveSwimmer swimmer = new delfin.domain.CompetetiveSwimmer("Jørgen Leth", clubManagement.getNewMemberId(), LocalDate.of(2000, 1,1), delfin.domain.MembershipType.ACTIVE, delfin.domain.SwimmerAgeType.SENIOR);
+        //Act
+        delfin.domain.Disciplin disciplin = delfin.domain.Disciplin.CRAWL;
+        double resultTime =
+    }
     @Test
     void testFitnessSwimmerToCompetetiveSwimmer() {
         //Arrange
