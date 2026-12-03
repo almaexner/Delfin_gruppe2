@@ -2,7 +2,7 @@ package delfin;
 
 import delfin.management.ClubManagement;
 import delfin.filehandler.DatabaseLoader;
-import delfin.management.FeeManagement;
+import delfin.management.*;
 import delfin.ui.UserInterface;
 
 import java.io.IOException;
@@ -11,12 +11,13 @@ public class Main {
     static void main() throws IOException {
         FeeManagement feeManagement = new FeeManagement();
         ClubManagement clubManagement = new ClubManagement(feeManagement);
+        TeamManagement teamManagement = new TeamManagement(clubManagement);
         DatabaseLoader databaseLoader = new DatabaseLoader();
 
         databaseLoader.createFiles();
-        databaseLoader.loadData(clubManagement, feeManagement);
+        databaseLoader.loadData(clubManagement, feeManagement, teamManagement);
 
-        UserInterface ui = new UserInterface(clubManagement, feeManagement);
+        UserInterface ui = new UserInterface(clubManagement, feeManagement, teamManagement);
         ui.run();
 
         databaseLoader.saveData(clubManagement, feeManagement);

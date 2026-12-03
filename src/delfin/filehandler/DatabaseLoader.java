@@ -2,8 +2,7 @@ package delfin.filehandler;
 
 import delfin.domain.*;
 import delfin.fees.MemberFee;
-import delfin.management.ClubManagement;
-import delfin.management.FeeManagement;
+import delfin.management.*;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -40,7 +39,7 @@ public class DatabaseLoader {
         }
     }
 
-    public void loadData(ClubManagement clubManagement, FeeManagement feeManagement) throws IOException {
+    public void loadData(ClubManagement clubManagement, FeeManagement feeManagement, TeamManagement teamManagement) throws IOException {
 
         for (FitnessSwimmer fitnessSwimmer : fitnessSwimmerFile.loadFitnessSwimmer()) {
             fitnessSwimmer.setSwimmerAgeType();
@@ -56,8 +55,8 @@ public class DatabaseLoader {
             feeManagement.addFee(memberFee);
         }
 
-        trainingResultFile.loadTrainingResults(clubManagement);
-        competitionResultFile.loadCompetitionResults(clubManagement);
+        trainingResultFile.loadTrainingResults(clubManagement, teamManagement);
+        competitionResultFile.loadCompetitionResults(clubManagement, teamManagement);
     }
 
     public void saveData(ClubManagement clubManagement, FeeManagement feeManagement) throws IOException {
