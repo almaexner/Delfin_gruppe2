@@ -2,6 +2,7 @@ import delfin.domain.*;
 import delfin.filehandler.CsvMapper;
 import delfin.filehandler.FileHandler;
 import delfin.management.ClubManagement;
+import delfin.management.FeeManagement;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -19,17 +20,19 @@ public class FileHandlerTest {
     @TempDir
             Path tempDir;
     ClubManagement clubManagement;
+    FeeManagement feeManagement = new FeeManagement();
     FileHandler fileHandler;
     List<Member> members;
     List<FitnessSwimmer> fitnessSwimmers;
     List<CompetetiveSwimmer> competetiveSwimmers;
     Path path;
 
+
     @BeforeEach
     public void setup(){
         //Arrange
         path = tempDir.resolve("members.csv");
-        clubManagement = new ClubManagement();
+        clubManagement = new ClubManagement(feeManagement);
         fileHandler = new FileHandler(path, new CsvMapper());
         members = List.of(
                 new FitnessSwimmer("Jørgen Leth", 1, LocalDate.of(2000,1,1), MembershipType.ACTIVE, SwimmerAgeType.JUNIOR),
