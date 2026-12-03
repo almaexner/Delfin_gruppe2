@@ -150,12 +150,14 @@ public class UserInterface {
     private void memberMenu() {
         while (isRunning) {
             int userInput;
+            IO.println("=================");
+            IO.println("1. Opret ny svømmer");
+            IO.println("2. Ændrer medlemsstatus (aktiv/passiv)");
+            IO.println("3. Betal kontingent");
+            IO.println("0. Tilbage til brugermenu");
+            IO.println("=================");
             try {
-                userInput = Integer.parseInt(IO.readln("\nIndtast dit valg:\n" +
-                        "1. Opret ny svømmer\n" +
-                        "2. Ændrer medlemsstatus (aktiv/passiv)\n" +
-                        "3. Betal kontigent\n" +
-                        "0. Tilbage til brugermenu \n"));
+                userInput = Integer.parseInt(IO.readln("\nIndtast dit valg: "));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
                 continue;
@@ -378,7 +380,9 @@ public class UserInterface {
         }
 
         Disciplin disciplin = chooseDisciplin();
-        int choiceTrainingOrCompetition = Integer.parseInt(IO.readln("Tryk 1 for træningsresultat eller 2 for stævneresultat"));
+        IO.println("1. Træningsresultat");
+        IO.println("2. Stævneresultat");
+        int choiceTrainingOrCompetition = Integer.parseInt(IO.readln("Angiv dit valg her: "));
         if (choiceTrainingOrCompetition == 1) {
             if (swimmer.getDisciplins().contains(disciplin)) {
                 String resultTime = IO.readln("Angiv tid for trnæningsresultatet i formatet: xx:xx:xx: ");
@@ -413,12 +417,15 @@ public class UserInterface {
     public Disciplin chooseDisciplin() {
         while (true) {
             int userInput;
+            IO.println("==============");
+            IO.println("1. Butterfly");
+            IO.println("2. Crawl");
+            IO.println("3. Rygcrawl");
+            IO.println("4 Brystsvømning");
+            IO.println("==============");
+
             try {
-                userInput = Integer.parseInt(IO.readln("Vælg disciplin:\n" +
-                        "1. Butterfly\n" +
-                        "2. Crawl\n" +
-                        "3. Rygcrawl\n" +
-                        "4. Brystsvømning\n"));
+                userInput = Integer.parseInt(IO.readln("Vælg disciplin: "));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
                 continue;
@@ -445,11 +452,10 @@ public class UserInterface {
     public Team chooseTeam() {
         while (true) {
             int userInput;
-
+            IO.println("1. Juniorhold");
+            IO.println("2. Seniorhold");
             try {
-                userInput = Integer.parseInt(IO.readln("Vælg hold: \n" +
-                        "1. Juniorhold \n" +
-                        "2. Seniorhold\n"));
+                userInput = Integer.parseInt(IO.readln("Vælg hold: "));
             } catch (NumberFormatException e) {
                 IO.println("Ugyldigt input. Indtast et tal.");
                 continue;
@@ -461,7 +467,7 @@ public class UserInterface {
                 case 2 -> {
                     return clubManagement.getSeniorTeam();
                 }
-                default -> IO.println("Ugyldigt valg. Prøv igen.");
+                default -> IO.println("Ugyldigt valg. Indtast 1 eller 2.");
             }
         }
     }
@@ -489,6 +495,7 @@ public class UserInterface {
             return;
         }
 
+
         for (CompetetiveSwimmer competetiveSwimmer : team.getCompetetiveSwimmers()) {
             IO.println(competetiveSwimmer);
         }
@@ -513,6 +520,7 @@ public class UserInterface {
             default -> IO.println("Ugyldigt valg");
         }
     }
+
     public int chooseNumberOfSwimmers() {
         while (true) {
             try {
@@ -535,8 +543,10 @@ public class UserInterface {
         ResultType resultType;
         int resultTypeChoice;
 
+        IO.println("1. Træningstider");
+        IO.println("2. Stævnetider");
         try {
-            resultTypeChoice = Integer.parseInt(IO.readln("1. træningstider, 2. stævnetider: "));
+            resultTypeChoice = Integer.parseInt(IO.readln("Angiv dit valg: "));
         } catch (NumberFormatException e) {
             IO.println("Indtast et tal");
             return;
@@ -545,7 +555,7 @@ public class UserInterface {
             case 1 -> resultType = ResultType.TRAINING;
             case 2 -> resultType = ResultType.COMPETETIVE;
             default -> {
-                IO.println("Ugyldigt valgt. Prøv igen");
+                IO.println("Ugyldigt valg. Tast 1 eller 2.");
                 return;
             }
         }
