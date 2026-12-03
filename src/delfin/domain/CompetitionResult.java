@@ -18,6 +18,6 @@ public class CompetitionResult extends Result {
         return "Tid: " + getResultTime() + "\n"
                 + "delfin.domain.Disciplin: " + getDisciplin() + "\n"
                 + "Dato: " + getResultDate() + "\n"
-                + "Placering: " + getDisciplin();
+                + "Placering: " + getPlacement();
     }
 }
