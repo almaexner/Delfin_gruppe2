@@ -302,4 +302,33 @@ public class ClubManagement {
         }
         return false;
     }
+
+    public List<Result> getBestTimeForSwimmer(int memberId, int choiceResultType) {
+        CompetetiveSwimmer swimmer = null;
+        for (CompetetiveSwimmer competetiveSwimmer : getCompetetiveSwimmers()) {
+            if (competetiveSwimmer.getMemberId() == memberId) {
+                swimmer = competetiveSwimmer;
+            }
+        }
+        assert swimmer != null;
+        List<Result> newResults = new ArrayList<>();
+        if (choiceResultType == 1){
+            for (Result result : swimmer.getResults()){
+                if (result instanceof TrainingResult){
+                    newResults.add(result);
+                }
+            }
+        }
+        if (choiceResultType == 2){
+            for (Result result : swimmer.getResults()){
+                if (result instanceof CompetitionResult){
+                    newResults.add(result);
+                }
+            }
+        } else if (choiceResultType == 3) {
+            newResults.addAll(swimmer.getResults());
+        }
+        newResults.sort(new ResultComparator());
+        return newResults;
+    }
 }

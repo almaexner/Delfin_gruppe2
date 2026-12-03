@@ -9,7 +9,12 @@ public class TrainingResult extends Result {
         super(disciplin, resultTime, resultDate, resultType);
     }
 
-
+//    @Override
+//    public String toString(){
+//        return "Tid: " + getResultTime() + "\n"
+//                + "Disciplin: " + getDisciplin() + "\n"
+//                + "Dato: " + getResultDate();
+//    }
 
 }
 
