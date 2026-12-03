@@ -14,6 +14,7 @@ public class DatabaseLoader {
     private FileHandler memberFeeFile;
     private FileHandler trainingResultFile;
     private FileHandler competitionResultFile;
+    private FileHandler trainerFile;
 
     public DatabaseLoader() {
         CsvMapper mapper = new CsvMapper();
@@ -23,6 +24,7 @@ public class DatabaseLoader {
         memberFeeFile = new FileHandler(Path.of("memberFees.csv"), mapper);
         trainingResultFile = new FileHandler(Path.of("trainingResults.csv"), mapper);
         competitionResultFile = new FileHandler(Path.of("competitionResults.csv"), mapper);
+        trainerFile = new FileHandler(Path.of("trainers.csv"), mapper);
     }
 
     public void createFiles() throws IOException {
@@ -31,6 +33,7 @@ public class DatabaseLoader {
         createFileIfNotExists(Path.of("memberFees.csv"));
         createFileIfNotExists(Path.of("trainingResults.csv"));
         createFileIfNotExists(Path.of("competitionResults.csv"));
+        createFileIfNotExists(Path.of("trainers.csv"));
     }
 
     public void createFileIfNotExists(Path path) throws IOException {
@@ -55,15 +58,19 @@ public class DatabaseLoader {
             feeManagement.addFee(memberFee);
         }
 
+        for (Trainer trainer : trainerFile.loadTrainerFromCsv()){
+            teamManagement.addTrainer(trainer);
+        }
         trainingResultFile.loadTrainingResults(clubManagement, teamManagement);
         competitionResultFile.loadCompetitionResults(clubManagement, teamManagement);
     }
 
-    public void saveData(ClubManagement clubManagement, FeeManagement feeManagement) throws IOException {
+    public void saveData(ClubManagement clubManagement, FeeManagement feeManagement, TeamManagement teamManagement) throws IOException {
         fitnessSwimmerFile.saveFitnessSwimmer(clubManagement.getFitnessSwimmers());
         competetiveSwimmerFile.saveCompetetiveSwimmer(clubManagement.getCompetetiveSwimmers());
         memberFeeFile.saveMemberFee(feeManagement.getFees());
         trainingResultFile.saveTrainingResults(clubManagement.getCompetetiveSwimmers());
         competitionResultFile.saveCompetitionResults(clubManagement.getCompetetiveSwimmers());
+        trainerFile.saveTrainerToCsv(teamManagement.getTrainers());
     }
 }

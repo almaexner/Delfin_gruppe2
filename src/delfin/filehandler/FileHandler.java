@@ -63,6 +63,7 @@ public class FileHandler {
         }
     }
 
+    //Member Fees
     public void saveMemberFee(List<MemberFee> fees) throws IOException {
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (MemberFee memberFee : fees) {
@@ -86,7 +87,7 @@ public class FileHandler {
             return fees;
         }
     }
-
+    // Training results
     public void saveTrainingResults(List<CompetetiveSwimmer> competetiveSwimmers) throws IOException {
         try(BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
@@ -117,6 +118,7 @@ public class FileHandler {
         }
     }
 
+    //Competition results
     public void saveCompetitionResults(List<CompetetiveSwimmer> competetiveSwimmers) throws IOException {
         try(BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
@@ -143,6 +145,27 @@ public class FileHandler {
                     Result result = mapper.csvToCompetitionResult(line, teamManagement);
                     teamManagement.assignResult(competetiveSwimmer, result);
                 }
+            }
+        }
+    }
+    // Trainer
+    public List<Trainer> loadTrainerFromCsv() throws IOException{
+        List<Trainer> trainers = new ArrayList<>();
+        try(BufferedReader reader = Files.newBufferedReader(path)){
+            String line;
+
+            while ((line = reader.readLine()) != null){
+                Trainer trainer = mapper.csvToTrainer(line);
+                trainers.add(trainer);
+            }
+        }
+        return trainers;
+    }
+    public void saveTrainerToCsv(List<Trainer> trainers) throws IOException{
+        try(BufferedWriter writer = Files.newBufferedWriter(path)){
+            for (Trainer trainer : trainers){
+                writer.write(mapper.trainerToCsv(trainer));
+                writer.newLine();
             }
         }
     }

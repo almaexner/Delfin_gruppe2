@@ -64,6 +64,6 @@ public class CompetetiveSwimmer extends Member {
 
     @Override
     public String toString() {
-        return "Navn: " + getName() + " (ID: " + getMemberId() + ")\n" + "delfin.domain.Disciplin(er): " + getDisciplins();
+        return "Navn: " + getName() + " (ID: " + getMemberId() + ")\n" + "Disciplin(er): " + getDisciplins();
     }
 }
