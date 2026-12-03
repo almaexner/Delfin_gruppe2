@@ -667,7 +667,7 @@ public class UserInterface {
         IO.println("3. Begge");
         choiceResultType = Integer.parseInt(IO.readln("Angiv valg:"));
 
-        List<Result> results = new ArrayList<>(clubManagement.getBestTimeForSwimmer(memberId, choiceResultType));
+        List<Result> results = new ArrayList<>(teamManagement.getBestTimeForSwimmer(memberId, choiceResultType));
         int rank = 1;
         for (Result result : results){
             IO.println(rank + ". " + result);
@@ -698,7 +698,7 @@ public class UserInterface {
             }
         }
 
-        List<CompetetiveSwimmer> competetiveSwimmers = clubManagement.getTopSwimmers(team, disciplin, numberOfSwimmers, resultType);
+        List<CompetetiveSwimmer> competetiveSwimmers = teamManagement.getTopSwimmers(team, disciplin, numberOfSwimmers, resultType);
 
         if (competetiveSwimmers.isEmpty()) {
             IO.println("Der er ingen konkurrencetider for denne disciplin på holdet.");
