@@ -7,6 +7,7 @@ import delfin.management.*;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -571,46 +572,15 @@ public class UserInterface {
     }
 
     public void showTopSwimmers() {
-        Team team = chooseTeam();
-        Disciplin disciplin = chooseDisciplin();
-        int numberOfSwimmers = chooseNumberOfSwimmers();
-        ResultType resultType;
-        int resultTypeChoice;
+        IO.println("Hvilken menu vil du tilgå?");
+        IO.println("1. Medlem");
+        IO.println("2. Hold");
+        int choiceMemberOrTeam = Integer.parseInt(IO.readln("Angiv dit valg: "));
 
-        IO.println("1. Træningstider");
-        IO.println("2. Stævnetider");
-        try {
-            resultTypeChoice = Integer.parseInt(IO.readln("Angiv dit valg: "));
-        } catch (NumberFormatException e) {
-            IO.println("Indtast et tal");
-            return;
-        }
-        switch (resultTypeChoice) {
-            case 1 -> resultType = ResultType.TRAINING;
-            case 2 -> resultType = ResultType.COMPETETIVE;
-            default -> {
-                IO.println("Ugyldigt valg. Tast 1 eller 2.");
-                return;
-            }
-        }
-
-        List<CompetetiveSwimmer> competetiveSwimmers = teamManagement.getTopSwimmers(team, disciplin, numberOfSwimmers, resultType);
-
-        if (competetiveSwimmers.isEmpty()) {
-            IO.println("Der er ingen konkurrencetider for denne disciplin på holdet.");
-            return;
-        }
-        IO.println(team.getTeamName() + " - " + disciplin);
-
-        int rank = 1;
-        for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
-            IO.println(rank + ". " + competetiveSwimmer.getName() + " (ID " + competetiveSwimmer.getMemberId() + ")");
-            if (resultType == ResultType.COMPETETIVE) {
-                IO.println("Bedste stævnetid: " + competetiveSwimmer.getBestCompetitionTime(disciplin));
-            } else {
-                IO.println("Bedste træningstid: " + competetiveSwimmer.getBestTrainingTime(disciplin));
-            }
-            rank++;
+        switch (choiceMemberOrTeam) {
+            case 1 -> showBestTimeForTraining();
+            case 2 -> showBestSwimmers();
+            default -> IO.println("Ugyldigt valg. Prøv igen");
         }
     }
 
@@ -681,5 +651,72 @@ public class UserInterface {
             default -> IO.println("Ugyldigt valg. Prøv igen.");
         }
     }
+    public void showBestTimeForTraining(){
+        int memberId;
+        int choiceResultType;
+        while (true){
+            try {
+                memberId = Integer.parseInt(IO.readln("Angiv medlemsID: "));
+                break;
+            } catch (NumberFormatException e) {
+                IO.println("Ugyldigt valg. Indtast et tal");
+            }
+        }
+        IO.println("1. Træningstider");
+        IO.println("2. Stævnetider");
+        IO.println("3. Begge");
+        choiceResultType = Integer.parseInt(IO.readln("Angiv valg:"));
+
+        List<Result> results = new ArrayList<>(teamManagement.getBestTimeForSwimmer(memberId, choiceResultType));
+        int rank = 1;
+        for (Result result : results){
+            IO.println(rank + ". " + result);
+            rank++;
+        }
+    }
+    public void showBestSwimmers(){
+        Team team = chooseTeam();
+        Disciplin disciplin = chooseDisciplin();
+        int numberOfSwimmers = chooseNumberOfSwimmers();
+        ResultType resultType;
+        int resultTypeChoice;
+
+        IO.println("1. Træningstider");
+        IO.println("2. Stævnetider");
+        try {
+            resultTypeChoice = Integer.parseInt(IO.readln("Angiv dit valg: "));
+        } catch (NumberFormatException e) {
+            IO.println("Indtast et tal");
+            return;
+        }
+        switch (resultTypeChoice) {
+            case 1 -> resultType = ResultType.TRAINING;
+            case 2 -> resultType = ResultType.COMPETETIVE;
+            default -> {
+                IO.println("Ugyldigt valg. Tast 1 eller 2.");
+                return;
+            }
+        }
+
+        List<CompetetiveSwimmer> competetiveSwimmers = teamManagement.getTopSwimmers(team, disciplin, numberOfSwimmers, resultType);
+
+        if (competetiveSwimmers.isEmpty()) {
+            IO.println("Der er ingen konkurrencetider for denne disciplin på holdet.");
+            return;
+        }
+        IO.println(team.getTeamName() + " - " + disciplin);
+
+        int rank = 1;
+        for (CompetetiveSwimmer competetiveSwimmer : competetiveSwimmers) {
+            IO.println(rank + ". " + competetiveSwimmer.getName() + " (ID " + competetiveSwimmer.getMemberId() + ")");
+            if (resultType == ResultType.COMPETETIVE) {
+                IO.println("Bedste stævnetid: " + competetiveSwimmer.getBestCompetitionTime(disciplin));
+            } else {
+                IO.println("Bedste træningstid: " + competetiveSwimmer.getBestTrainingTime(disciplin));
+            }
+            rank++;
+        }
+    }
 }
+
 
