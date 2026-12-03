@@ -5,8 +5,6 @@ import java.util.*;
 
 public class CompetetiveSwimmer extends Member {
     private List<Disciplin> disciplins = new ArrayList<>();
-    private List<CompetitionResult> competitionResults = new ArrayList<>();
-    private List<TrainingResult> trainingResults = new ArrayList<>();
     private List<Result> results = new ArrayList<>();
 
     public CompetetiveSwimmer(String name, int memberId, LocalDate dateOfBirth, MembershipType membershipType, SwimmerAgeType swimmerAgeType) {
@@ -25,25 +23,10 @@ public class CompetetiveSwimmer extends Member {
         return disciplins;
     }
 
-//    public void setDisciplinResults(List<delfin.domain.TrainingResult> trainingResults) {
-//        this.trainingResults = trainingResults;
-//    }
-//
-//    public void setCompetitionResults(List<delfin.domain.CompetitionResult> competitionResults) {
-//        this.competitionResults = competitionResults;
-//    }
-//
-//    public List<delfin.domain.CompetitionResult> getCompetitionResults() {
-//        return competitionResults;
-//    }
-//
-//    public List<delfin.domain.TrainingResult> getDisciplinResults() {
-//        return trainingResults;
-//    }
-
     public List<Result> getResults() {
         return results;
     }
+
     public void setResults(List<Result> results){
         this.results = results;
     }

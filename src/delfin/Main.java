@@ -18,7 +18,6 @@ public class Main {
 
         UserInterface ui = new UserInterface(clubManagement, feeManagement);
         ui.run();
-        IO.println("hej");
 
         databaseLoader.saveData(clubManagement, feeManagement);
     }
