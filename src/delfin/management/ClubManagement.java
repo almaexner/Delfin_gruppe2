@@ -6,7 +6,7 @@ import delfin.fees.*;
 
 import java.time.LocalDate;
 import java.util.*;
-
+//
 public class ClubManagement {
     private FeeManagement feeManagement;
     private List<Member> members = new ArrayList<>();
@@ -173,21 +173,18 @@ public class ClubManagement {
             if (ResultType.TRAINING == resultType) {
                 if (competetiveSwimmer.getBestTrainingTime(disciplin) != null) {
                     competetiveSwimmers.add(competetiveSwimmer);
-                    IO.println("shit");
                 }
             } else if ((ResultType.COMPETETIVE) == resultType) {
                 if (competetiveSwimmer.getBestCompetitionTime(disciplin) != null) {
                     competetiveSwimmers.add(competetiveSwimmer);
-                    IO.println("fuck");
                 }
             }
         }
+
         if (resultType == ResultType.TRAINING) {
             competetiveSwimmers.sort(new SwimmerCompetitionTimeComparator(disciplin));
-            IO.println("lort");
         } else if (resultType == ResultType.COMPETETIVE) {
             competetiveSwimmers.sort(new SwimmerCompetitionTimeComparator(disciplin));
-            IO.println("pis");
         }
         for (int i = 0; i < numberOfSwimmers && i < competetiveSwimmers.size(); i++)
             topSwimmers.add(competetiveSwimmers.get(i));
