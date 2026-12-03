@@ -3,6 +3,7 @@ package delfin.ui;
 import delfin.fees.MemberFee;
 import delfin.domain.*;
 import delfin.management.ClubManagement;
+import delfin.management.FeeManagement;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
@@ -16,9 +17,11 @@ public class UserInterface {
     private String trainerPassword = "trainer";
     private boolean isRunning = true;
     private ClubManagement clubManagement;
+    private FeeManagement feeManagement;
 
-    public UserInterface(ClubManagement clubManagement) {
+    public UserInterface(ClubManagement clubManagement, FeeManagement feeManagement) {
         this.clubManagement = clubManagement;
+        this.feeManagement = feeManagement;
     }
 
     public void run() {
@@ -203,7 +206,7 @@ public class UserInterface {
                 return;
             }
 
-            List<MemberFee> unpaidFees = clubManagement.getUnpaidFees(memberId);
+            List<MemberFee> unpaidFees = feeManagement.getUnpaidFees(memberId);
             if (unpaidFees.isEmpty()) {
                 IO.println("Du har ingen ubetalte regninger.");
                 return;
@@ -213,7 +216,7 @@ public class UserInterface {
                 IO.println(memberFee);
                 String userAnswer = IO.readln("Vil du betale denne regning? (ja/nej): ");
                 if (userAnswer.equalsIgnoreCase("ja")) {
-                    clubManagement.registerPayment(memberFee);
+                    feeManagement.registerPayment(memberFee);
                     IO.println("Regningen er betalt.");
                 }
             }
@@ -223,17 +226,17 @@ public class UserInterface {
     }
 
     public void showFees() {
-        if (clubManagement.getFees().isEmpty()) {
+        if (feeManagement.getFees().isEmpty()) {
             IO.println("Der er ingen regninger.");
             return;
         }
-        for (MemberFee memberFee : clubManagement.getFees()) {
+        for (MemberFee memberFee : feeManagement.getFees()) {
             IO.println(memberFee);
         }
     }
 
     public void showOverdueFees() {
-        List<MemberFee> overdueFees = clubManagement.getOverdueFees(LocalDate.now());
+        List<MemberFee> overdueFees = feeManagement.getOverdueFees(LocalDate.now());
 
         if (overdueFees.isEmpty()) {
             IO.println("Der er ingen medlemmer i restance.");
@@ -245,7 +248,7 @@ public class UserInterface {
     }
 
     public void showMemberFeesPayment() {
-        List<MemberFee> feesPayment = clubManagement.getMemberFeesPayment(LocalDate.now());
+        List<MemberFee> feesPayment = feeManagement.getMemberFeesPayment(LocalDate.now());
 
         if (feesPayment.isEmpty()) {
             IO.println("Ingen betalte regninger.");
@@ -257,7 +260,7 @@ public class UserInterface {
     }
 
     public void showExpectedIncome() {
-        int expectedIncome = clubManagement.expectedIncome();
+        int expectedIncome = feeManagement.expectedIncome();
 
         IO.println(expectedIncome);
     }
@@ -290,7 +293,7 @@ public class UserInterface {
         member.setSwimmerAgeType();
 
         clubManagement.addMember(member);
-        clubManagement.createFee(member);
+        feeManagement.createFee(member);
         IO.println("Medlemmet " + member.getName() + ": er oprettet og fået første regning.");
 
     }
