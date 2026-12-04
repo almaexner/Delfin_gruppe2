@@ -137,91 +137,119 @@ public class ClubManagementTest {
         //Assert
         assertEquals(expectedFees, actualFees);
     }
-}
 
    @Test
     void createFeeSeniorPassiveFeeTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+       FeeManagement fM = new FeeManagement();
+        ClubManagement cM = new ClubManagement(fM);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.now().minusYears(18), MembershipType.PASSIVE, SwimmerAgeType.SENIOR);
         FitnessSwimmer member2 = new FitnessSwimmer("Harry", 2, LocalDate.now().minusYears(61), MembershipType.PASSIVE, SwimmerAgeType.SENIOR);
 
         cM.addMember(member1);
         cM.addMember(member2);
 
+        LocalDate dueDate = LocalDate.of(LocalDate.now().getYear() +1, 1, 1);
+
+        MemberFee memberFee1 = new MemberFee(member1, 500, dueDate, false);
+        MemberFee memberFee2 = new MemberFee(member2, 500, dueDate, false);
+
+        List<MemberFee> expectedFees = new ArrayList<>();
+        expectedFees.add(memberFee1);
+        expectedFees.add(memberFee2);
+
         //Act
-        PaymentResult actual1 = cM.createFee(member1);
-        PaymentResult actual2 = cM.createFee(member2);
+        fM.createFee(member1);
+        fM.createFee(member2);
+        List<MemberFee> actualFees = fM.getFees();
+
 
         //Assert
-        assertEquals(PaymentResult.PASSIVE, actual1);
-        assertEquals(500, cM.getMemberFee(1).getFee());
-
-        //Test at den ikke giver svømmer Senior discount hvis de er passive
-        assertEquals(PaymentResult.PASSIVE, actual2);
-        assertEquals(500, cM.getMemberFee(2).getFee());
+        assertEquals(expectedFees, actualFees);
     }
 
     @Test
     void createFeeSeniorActiveDiscountFeeTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+        FeeManagement fM = new FeeManagement();
+        ClubManagement cM = new ClubManagement(fM);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.now().minusYears(61), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         FitnessSwimmer member2 = new FitnessSwimmer("Harry", 2, LocalDate.now().minusYears(60), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
 
         cM.addMember(member1);
         cM.addMember(member2);
 
+        LocalDate dueDate = LocalDate.of(LocalDate.now().getYear() +1, 1, 1);
+
+        MemberFee memberFee1 = new MemberFee(member1, 1200, dueDate, false);
+        MemberFee memberFee2 = new MemberFee(member2, 1600, dueDate, false);
+
+        List<MemberFee> expectedFees = new ArrayList<>();
+        expectedFees.add(memberFee1);
+        expectedFees.add(memberFee2);
+
+
         //Act
-        PaymentResult actual1 = cM.createFee(member1);
-        PaymentResult actual2 = cM.createFee(member2);
+        fM.createFee(member1);
+        fM.createFee(member2);
+        List<MemberFee> actualFees = fM.getFees();
 
         //Assert
-        assertEquals(PaymentResult.SENIOR_ACTIVE_DISCOUNT, actual1); //Check af delfin.fees.PaymentResult er det samme som delfin.domain.SwimmerAgeType i makePayment
-        assertEquals(1200, cM.getMemberFee(1).getFee());
-
-        //Check af at den ikke giver normal senior pris
-        assertNotEquals(PaymentResult.SENIOR_ACTIVE_DISCOUNT, actual2);
+        assertEquals(expectedFees, actualFees);
     }
 
     @Test
     void createFeeYouthActiveFeeTest() {
         //Arrange
-        ClubManagement cM = new ClubManagement();
+        FeeManagement fM = new FeeManagement();
+        ClubManagement cM = new ClubManagement(fM);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.now().minusYears(17), MembershipType.ACTIVE, SwimmerAgeType.JUNIOR);
 
         cM.addMember(member1);
 
+        LocalDate dueDate = LocalDate.of(LocalDate.now().getYear() +1, 1, 1 );
+
+        MemberFee memberFee = new MemberFee(member1, 1000, dueDate, false);
+
+        List<MemberFee> expectesFees = new ArrayList<>();
+        expectesFees.add(memberFee);
+
         //Act
-        PaymentResult actual = cM.createFee(member1);
+        fM.createFee(member1);
+        List<MemberFee> actualFees = fM.getFees();
 
         //Assert
-        assertEquals(PaymentResult.YOUTH_ACTIVE, actual);
-        assertEquals(1000, cM.getMemberFee(1).getFee());
+        assertEquals(expectesFees, actualFees);
     }
 
     //@Test
     void createFeeYouthPassiveFeeTest() {
         //Arrange
-        FeeManagement feeManagement = new FeeManagement();
-        ClubManagement cM = new ClubManagement(feeManagement);
+        FeeManagement fM = new FeeManagement();
+        ClubManagement cM = new ClubManagement(fM);
         FitnessSwimmer member1 = new FitnessSwimmer("Alma", 1, LocalDate.now().minusYears(17), MembershipType.PASSIVE, SwimmerAgeType.JUNIOR);
 
         cM.addMember(member1);
 
+        LocalDate dueDate = LocalDate.of(LocalDate.now().getYear() +1, 1, 1 );
+
+        MemberFee memberFee = new MemberFee(member1, 1000, dueDate, false);
+
+        List<MemberFee> expectesFees = new ArrayList<>();
+        expectesFees.add(memberFee);
+
         //Act
-        PaymentResult actual = cM.createFee(member1);
+        fM.createFee(member1);
+        List<MemberFee> actualFees = fM.getFees();
 
         //Assert
-        assertEquals(PaymentResult.PASSIVE, actual);
-        assertEquals(500, cM.getMemberFee(1).getFee());
+        assertEquals(expectesFees, actualFees);
     }
     @Test
     void testCreatedMemberGetsAutomaticallyAssignedMemberId() {
         //Arrange
-        UserInterface ui;
-        ClubManagement clubManagement = new ClubManagement();
-        List<Member> members = new ArrayList<>();
+        FeeManagement fM = new FeeManagement();
+        ClubManagement clubManagement = new ClubManagement(fM);
 
         //Act
         FitnessSwimmer member1 = new FitnessSwimmer("Jørgen Leth", clubManagement.getNewMemberId(), LocalDate.of(2000,1,1), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
@@ -240,17 +268,18 @@ public class ClubManagementTest {
     @Test
     void testCreateAndAssignTrainingResult(){
         //Arrange
-        delfin.management.ClubManagement clubManagement = new delfin.management.ClubManagement();
-        delfin.ui.UserInterface ui = new delfin.ui.UserInterface(clubManagement);
+        FeeManagement fM = new FeeManagement();
+        ClubManagement clubManagement = new ClubManagement(fM);
         delfin.domain.CompetetiveSwimmer swimmer = new delfin.domain.CompetetiveSwimmer("Jørgen Leth", clubManagement.getNewMemberId(), LocalDate.of(2000, 1,1), delfin.domain.MembershipType.ACTIVE, delfin.domain.SwimmerAgeType.SENIOR);
         //Act
         delfin.domain.Disciplin disciplin = delfin.domain.Disciplin.CRAWL;
-        double resultTime =
+        double resultTime;
     }
     @Test
     void testFitnessSwimmerToCompetetiveSwimmer() {
         //Arrange
-        ClubManagement clubManagement = new ClubManagement();
+        FeeManagement fM = new FeeManagement();
+        ClubManagement clubManagement = new ClubManagement(fM);
         Member member1 = new FitnessSwimmer("Jabcob lassen", 1, LocalDate.of(1997,11,1), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         clubManagement.addMember(member1);
 
@@ -263,16 +292,17 @@ public class ClubManagementTest {
     @Test
     void testExpectedIncome() {
         //Arrange
-        ClubManagement clubManagement = new ClubManagement();
+        FeeManagement fM = new FeeManagement();
+        ClubManagement clubManagement = new ClubManagement(fM);
         Member member1 = new FitnessSwimmer("Anders Andersersen", clubManagement.getNewMemberId(), LocalDate.of(2001,11,9), MembershipType.ACTIVE, SwimmerAgeType.SENIOR);
         Member member2 = new FitnessSwimmer("Alma Jensen", clubManagement.getNewMemberId(),LocalDate.of(1999,9,18), MembershipType.PASSIVE, SwimmerAgeType.SENIOR);
         clubManagement.addMember(member1);
         clubManagement.addMember(member2);
-        clubManagement.createFee(member1);
-        clubManagement.createFee(member2);
+        fM.createFee(member1);
+        fM.createFee(member2);
 
         //Act
-        int actual = clubManagement.expectedIncome();
+        int actual = fM.expectedIncome();
 
         //Assert
         assertEquals(2100, actual);

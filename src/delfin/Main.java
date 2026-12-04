@@ -14,11 +14,12 @@ public class Main {
         ClubManagement clubManagement = new ClubManagement(feeManagement);
         TeamManagement teamManagement = new TeamManagement(clubManagement);
         DatabaseLoader databaseLoader = new DatabaseLoader();
+        Print print = new Print();
 
         databaseLoader.createFiles();
         databaseLoader.loadData(clubManagement, feeManagement, teamManagement);
 
-        UserInterface ui = new UserInterface(clubManagement, feeManagement, teamManagement, new Print());
+        UserInterface ui = new UserInterface(clubManagement, feeManagement, teamManagement, print);
         ui.run();
 
         databaseLoader.saveData(clubManagement, feeManagement, teamManagement);
