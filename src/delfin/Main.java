@@ -21,7 +21,7 @@ public class Main {
         databaseLoader.createFiles();
         databaseLoader.loadData(clubManagement, feeManagement, teamManagement);
 
-        UserInterface ui = new UserInterface(clubManagement, feeManagement, teamManagement, print, memberUI, financeUI, swimmerUI);
+        UserInterface ui = new UserInterface(print, memberUI, financeUI, swimmerUI);
         ui.run();
 
         databaseLoader.saveData(clubManagement, feeManagement, teamManagement);
