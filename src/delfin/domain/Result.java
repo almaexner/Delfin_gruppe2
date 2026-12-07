@@ -6,7 +6,7 @@ public abstract class Result {
     private final Disciplin disciplin;
     private final ResultTime resultTime;
     private final LocalDate resultDate;
-    ResultType resultType;
+    private ResultType resultType;
 
     protected Result(Disciplin disciplin, ResultTime resultTime, LocalDate resultDate, ResultType resultType) {
         this.disciplin = disciplin;

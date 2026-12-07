@@ -57,15 +57,6 @@ public class FeeManagement {
         }
     }
 
-    public MemberFee getMemberFee(int memberId) {
-        for (MemberFee memberFee : fees) {
-            if (memberFee.getMember().getMemberId() == memberId) {
-                return memberFee;
-            }
-        }
-        return null;
-    }
-
     public List<MemberFee> getOverdueFees(LocalDate date) {
         List<MemberFee> overdueFees = new ArrayList<>();
 
