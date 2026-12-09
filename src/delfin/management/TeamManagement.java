@@ -81,21 +81,17 @@ public class TeamManagement {
             if (ResultType.TRAINING == resultType) {
                 if (competetiveSwimmer.getBestTrainingTime(disciplin) != null) {
                     competetiveSwimmers.add(competetiveSwimmer);
-                    IO.println("shit");
                 }
             } else if ((ResultType.COMPETETIVE) == resultType) {
                 if (competetiveSwimmer.getBestCompetitionTime(disciplin) != null) {
                     competetiveSwimmers.add(competetiveSwimmer);
-                    IO.println("fuck");
                 }
             }
         }
         if (resultType == ResultType.TRAINING) {
             competetiveSwimmers.sort(new SwimmerTrainingTimeComparator(disciplin));
-            IO.println("lort");
         } else if (resultType == ResultType.COMPETETIVE) {
             competetiveSwimmers.sort(new SwimmerCompetitionTimeComparator(disciplin));
-            IO.println("pis");
         }
         for (int i = 0; i < numberOfSwimmers && i < competetiveSwimmers.size(); i++)
             topSwimmers.add(competetiveSwimmers.get(i));
